@@ -10,6 +10,8 @@ import repository.*;
 import controller.*;
 import view.*;
 
+//testing commit on branch a3-inprogress
+
 public class Main {
     public static void main(String[] args) throws MyException {
         //testDeepCopy();
@@ -85,7 +87,7 @@ public class Main {
 
         System.out.println("=== Dictionary DeepCopy Tests ===");
 
-// Test 1: Symbol Table with Values
+        // Test 1: Symbol Table with Values
         MyIDictionary<String, IValue> originalSymTable = new MyDictionary<>();
         originalSymTable.add("var1", new IntValue(5));
         originalSymTable.add("var2", new BoolValue(true));
@@ -93,27 +95,27 @@ public class Main {
 
         MyIDictionary<String, IValue> copiedSymTable = originalSymTable.deepCopy();
 
-// Modify original dictionary
+        // Modify original dictionary
         originalSymTable.add("var4", new IntValue(999));
 
         System.out.println("Test 1 - Symbol Table: " +
                 (originalSymTable.size() == 4 && copiedSymTable.size() == 3 ? "PASS" : "FAIL"));
 
-// Test 2: Verify value objects are different instances
+        // Test 2: Verify value objects are different instances
         IValue originalValue = originalSymTable.getElem("var1");
         IValue copiedValue = copiedSymTable.getElem("var1");
         System.out.println("Test 2 - Different Value Instances: " + (originalValue != copiedValue ? "PASS" : "FAIL"));
 
-// Test 3: Verify values are equal
+        // Test 3: Verify values are equal
         System.out.println("Test 3 - Equal Values: " +
                 (originalValue.toString().equals(copiedValue.toString()) ? "PASS" : "FAIL"));
 
-// Test 4: Modify a value in original
+        // Test 4: Modify a value in original
         originalSymTable.add("var3", new IntValue(777));
         System.out.println("Test 4 - Independent Modifications: " +
                 (!originalSymTable.getElem("var3").toString().equals(copiedSymTable.getElem("var3").toString()) ? "PASS" : "FAIL"));
 
-// Test 5: Mixed value types
+        // Test 5: Mixed value types
         MyIDictionary<String, IValue> mixedSymbolTable = new MyDictionary<>();
         mixedSymbolTable.add("numVar", new IntValue(42));
         mixedSymbolTable.add("boolVar", new BoolValue(false));
@@ -128,7 +130,7 @@ public class Main {
         }
         System.out.println("Test 5 - Mixed Value Types: " + (mixedPass ? "PASS" : "FAIL"));
 
-// Test 6: Keys are still the same
+        // Test 6: Keys are still the same
         System.out.println("Test 6 - Keys Preserved: " +
                 (originalSymTable.getKeySet().containsAll(copiedSymTable.getKeySet()) ? "PASS" : "FAIL"));
 
