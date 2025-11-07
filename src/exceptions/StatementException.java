@@ -5,4 +5,8 @@ public class StatementException extends MyException {
         super(message);
     }
 
+    public StatementException(String message, Exception cause) {
+        super(message, cause); //pass to Exception
+    }
+
 }

@@ -4,8 +4,8 @@ import model.Values.IValue;
 
 public interface IType {
 
-    public IValue getDefaultValue();
-    public boolean equals(IType other);
-    public String toString();
+    IValue getDefaultValue();
+    boolean equals(IType other);
+    String toString();
 
 }

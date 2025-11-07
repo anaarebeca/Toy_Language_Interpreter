@@ -1,21 +1,40 @@
 package repository;
-
+//TODO: VISITOR PATTERN
 import exceptions.MyException;
 import exceptions.RepositoryException;
-import model.ProgramState;
 
+import model.ADT.MyIStack;
+import model.ProgramState;
+import model.Statements.CompStmt;
+import model.Statements.IStmt;
+import model.Values.IValue;
+import model.Values.StringValue;
+
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Repository implements IRepository {
 
     private final List<ProgramState> programs;
-    private int currentIndex; //should it be final? doesn't it need to change with the program
+    private int currentIndex;
+    private final String logFilePath;
 
-    public Repository(ProgramState initialProgram) {
+    public Repository(ProgramState initialProgram, String logFilePath) {
         this.programs = new ArrayList<>();
         this.programs.add(initialProgram);
         this.currentIndex = 0;
+        this.logFilePath = logFilePath;
+
+        try{
+            PrintWriter writer = new PrintWriter(this.logFilePath);
+            writer.print("");
+        } catch (IOException e) {
+            System.out.println("Repository !!ERROR!!: Could not clear log file: " + e.getMessage());
+        }
     }
 
     @Override
@@ -36,6 +55,58 @@ public class Repository implements IRepository {
 
     @Override
     public String toString() {
-        return "Repository: " + this.programs.size() + " programs, current: " + this.currentIndex;
+        return "Repository: " + this.programs.size() + " programs, current: " + this.currentIndex + ", log: " + logFilePath;
+    }
+
+    @Override
+    public void logPrgStateExec() throws MyException {
+        ProgramState currentState = this.getCrtPrg();
+
+        try (PrintWriter logFile = new PrintWriter(new BufferedWriter(new FileWriter(logFilePath, true)))) {
+            logFile.println("**ExeStack:**");
+            MyIStack<IStmt> stack = currentState.getExeStack();
+            List<IStmt> reversedStack = stack.getReversed();
+            for (IStmt stmt : reversedStack) {
+                String formattedStmt = formatStatementForLog(stmt);
+                logFile.println(formattedStmt);
+            }
+
+            logFile.println();
+
+            logFile.println("SymTable:");
+            for (String key : currentState.getSymTable().getKeySet()) {
+                IValue value = currentState.getSymTable().getElem(key);
+                logFile.println(key + " --> " + value.toString());
+            }
+
+            logFile.println();
+
+            logFile.println("Out:");
+            for (IValue value : currentState.getOut().getAll()) {
+                logFile.println(value.toString());
+            }
+
+            logFile.println();
+
+            logFile.println("FileTable:");
+            for (StringValue key : currentState.getFileTable().getKeySet()) {
+                logFile.println(key.toString());
+            }
+
+            logFile.println();
+
+        } catch(IOException e) {
+            throw new MyException("Repository: Cannot write to log file --> " + e.getMessage());
+        }
+    }
+
+    private String formatStatementForLog(IStmt stmt) {
+        if (stmt instanceof CompStmt) {
+            CompStmt comp = (CompStmt) stmt;
+
+            return formatStatementForLog(comp.getFirst()) + "\n" + formatStatementForLog(comp.getSecond());
+        } else {
+            return stmt.toString();
+        }
     }
 }

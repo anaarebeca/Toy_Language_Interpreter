@@ -32,9 +32,16 @@ public class Controller implements IController {
     @Override
     public void allSteps() throws MyException {
         ProgramState state = repo.getCrtPrg();
-        while(!state.getExeStack().isEmpty())
+
+        repo.logPrgStateExec();
+
+        while(!state.getExeStack().isEmpty()) {
             oneStep();
-        displayState();
+            repo.logPrgStateExec();
+        }
+
+        if(displayFlag)
+            displayState();
     }
 
     @Override

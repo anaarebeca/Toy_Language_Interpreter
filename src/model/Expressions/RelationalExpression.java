@@ -1,0 +1,62 @@
+package model.Expressions;
+
+import exceptions.ExpressionException;
+import exceptions.MyException;
+import model.ADT.MyIDictionary;
+import model.Types.IntType;
+import model.Values.BoolValue;
+import model.Values.IValue;
+import model.Values.IntValue;
+
+public class RelationalExpression implements IExpression {
+
+    private final IExpression e1, e2;
+    private final String operator;
+
+    public RelationalExpression(String op, IExpression e1, IExpression e2) {
+        this.operator = op;
+        this.e1 = e1;
+        this.e2 = e2;
+    }
+
+    @Override
+    public IValue eval(MyIDictionary<String, IValue> symbolTable) throws MyException {
+        IValue v1 = e1.eval(symbolTable);
+        IValue v2 = e2.eval(symbolTable);
+
+        if (!(v1.getType() instanceof IntType))
+            throw new ExpressionException("RelationalExpression: First operand is not integer");
+        if (!(v2.getType() instanceof IntType))
+            throw new ExpressionException("RelationalExpression: Second operand is not integer");
+
+        int n1 = ((IntValue) v1).getValue();
+        int n2 = ((IntValue) v2).getValue();
+
+        switch (operator) {
+            case "<":
+                return new BoolValue(n1 < n2);
+            case "<=":
+                return new BoolValue(n1 <= n2);
+            case "==":
+                return new BoolValue(n1 == n2);
+            case "!=":
+                return new BoolValue(n1 != n2);
+            case ">":
+                return new BoolValue(n1 > n2);
+            case ">=":
+                return new BoolValue(n1 >= n2);
+            default:
+                throw new ExpressionException("RelationalExpression: Invalid operator");
+        }
+    }
+
+    @Override
+    public IExpression deepCopy() {
+        return new RelationalExpression(operator, e1.deepCopy(), e2.deepCopy());
+    }
+
+    @Override
+    public String toString() {
+        return "(" + e1.toString() + " " + operator + " " + e2.toString() + ")";
+    }
+}

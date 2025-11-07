@@ -14,6 +14,14 @@ public class CompStmt implements IStmt {
         this.second = second;
     }
 
+    public IStmt getFirst() {
+        return first;
+    }
+
+    public IStmt getSecond() {
+        return second;
+    }
+
     @Override
     public ProgramState execute(ProgramState state) throws MyException {
         state.getExeStack().push(this.second);

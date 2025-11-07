@@ -1,25 +1,30 @@
-package view;
-
-import controller.Controller;
-import controller.IController;
-import model.*;
-import model.ADT.*;
-import model.Expressions.*;
+import view.TextMenu;
+import view.commands.ExitCommand;
+import view.commands.RunExample;
 import model.Statements.*;
+import model.Expressions.*;
 import model.Values.*;
 import model.Types.*;
-import repository.*;
 
-import java.util.Scanner;
+public class Interpreter {
+    public static void main(String[] args) {
+        IStmt ex1 = createExample1();
+        IStmt ex2 = createExample2();
+        IStmt ex3 = createExample3();
+        IStmt ex4 = createExample4();
 
-public class View {
-    private IController controller;
+        TextMenu menu = new TextMenu();
 
-    public View(IController controller) {
-        this.controller = controller;
+        menu.addCommand(new ExitCommand("0", "exit"));
+        menu.addCommand(new RunExample("1", ex1.toString(), ex1, "log1.txt"));
+        menu.addCommand(new RunExample("2", ex2.toString(), ex2, "log2.txt"));
+        menu.addCommand(new RunExample("3", ex3.toString(), ex3, "log3.txt"));
+        menu.addCommand(new RunExample("4", ex4.toString(), ex4, "log4.txt"));
+
+        menu.show();
     }
 
-    private IStmt createExample1() {
+    private static IStmt createExample1() {
         return new CompStmt(
                 new VarDeclStmt("v", new IntType()),
                 new CompStmt(
@@ -29,7 +34,7 @@ public class View {
         );
     }
 
-    private IStmt createExample2() {
+    private static IStmt createExample2() {
         return new CompStmt(
                 new VarDeclStmt("a", new IntType()),
                 new CompStmt(
@@ -60,7 +65,7 @@ public class View {
         );
     }
 
-    private IStmt createExample3() {
+    private static IStmt createExample3() {
         return new CompStmt(
                 new VarDeclStmt("a", new BoolType()),
                 new CompStmt(
@@ -80,51 +85,32 @@ public class View {
         );
     }
 
-    public void runMenu() {
-        Scanner scanner = new Scanner(System.in);
-        while (true) {
-            System.out.println("\n<> Toy Language Interpreter <>");
-            System.out.println("1. Run example 1: int v; v=2; Print(v)");
-            System.out.println("2. Run example 2: int a; a=2+3*5; int b; b=a-4/2+7; Print(b)");
-            System.out.println("3. Run example 3: bool a; a=false; int v; If a Then v=2 Else v=3; Print(v)");
-            System.out.println("4. Exit");
-            System.out.print("Choose: ");
-
-            String choice = scanner.nextLine();
-            try {
-                switch (choice) {
-                    case "1":
-                        runProgram(createExample1(), "Example 1");
-                        break;
-                    case "2":
-                        runProgram(createExample2(), "Example 2");
-                        break;
-                    case "3":
-                        runProgram(createExample3(), "Example 3");
-                        break;
-                    case "4":
-                        System.out.println("I'M FREE!");
-                        return;
-                    default:
-                        System.out.println("Invalid choice!");
-                }
-            } catch (Exception e) {
-                System.out.println("Error: " + e.getMessage());
-            }
-        }
+    private static IStmt createExample4() {
+        return new CompStmt(
+                new VarDeclStmt("varf", new StringType()),
+                new CompStmt(
+                        new AssignStmt("varf", new ValueExpression(new StringValue("test.in"))),
+                        new CompStmt(
+                                new OpenRFileStmt(new VariableExpression("varf")),
+                                new CompStmt(
+                                        new VarDeclStmt("varc", new IntType()),
+                                        new CompStmt(
+                                                new ReadFileStmt(new VariableExpression("varf"), "varc"),
+                                                new CompStmt(
+                                                        new PrintStmt(new VariableExpression("varc")),
+                                                        new CompStmt(
+                                                                new ReadFileStmt(new VariableExpression("varf"), "varc"),
+                                                                new CompStmt(
+                                                                        new PrintStmt(new VariableExpression("varc")),
+                                                                        new CloseRFileStmt(new VariableExpression("varf"))
+                                                                )
+                                                        )
+                                                )
+                                        )
+                                )
+                        )
+                )
+        );
     }
 
-    private void runProgram(IStmt program, String name) throws Exception {
-        MyIStack<IStmt> stack = new MyStack<>();
-        MyIDictionary<String, IValue> symTable = new MyDictionary<>();
-        MyIList<IValue> out = new MyList<>();
-
-        ProgramState state = new ProgramState(stack, symTable, out, program);
-        IRepository repo = new Repository(state);
-        IController controller = new Controller(repo);
-        controller.setDisplayFlag(true);
-
-        System.out.println("\n<> Running " + name + " <>");
-        controller.allSteps();
-    }
 }
