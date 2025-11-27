@@ -3,12 +3,12 @@ package repository;
 import exceptions.MyException;
 import exceptions.RepositoryException;
 
-import model.ADT.MyIStack;
+import model.adt.MyIStack;
 import model.ProgramState;
-import model.Statements.CompStmt;
-import model.Statements.IStmt;
-import model.Values.IValue;
-import model.Values.StringValue;
+import model.statements.CompStmt;
+import model.statements.IStmt;
+import model.values.IValue;
+import model.values.StringValue;
 
 import java.io.BufferedWriter;
 import java.io.FileWriter;

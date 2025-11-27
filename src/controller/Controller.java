@@ -1,7 +1,7 @@
 package controller;
 
 import model.ProgramState;
-import model.Statements.IStmt;
+import model.statements.IStmt;
 import repository.IRepository;
 import exceptions.MyException;
 import exceptions.ControllerException;
@@ -19,14 +19,16 @@ public class Controller implements IController {
     @Override
     public void oneStep() throws MyException {
         ProgramState state = repo.getCrtPrg();
-        if(state.getExeStack().isEmpty())
+        if(state.getExeStack().isEmpty()) {
             throw new ControllerException("Controller: Program state stack is empty");
+        }
 
         IStmt curStmt = state.getExeStack().pop();
         curStmt.execute(state);
 
-        if(displayFlag)
+        if(displayFlag) {
             displayState();
+        }
     }
 
     @Override
@@ -40,8 +42,9 @@ public class Controller implements IController {
             repo.logPrgStateExec();
         }
 
-        if(displayFlag)
+        if(displayFlag) {
             displayState();
+        }
     }
 
     @Override

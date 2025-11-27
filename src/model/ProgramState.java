@@ -2,12 +2,12 @@ package model;
 
 
 import exceptions.MyException;
-import model.ADT.MyIDictionary;
-import model.ADT.MyIList;
-import model.ADT.MyIStack;
-import model.Values.IValue;
-import model.Statements.IStmt;
-import model.Values.StringValue;
+import model.adt.MyIDictionary;
+import model.adt.MyIList;
+import model.adt.MyIStack;
+import model.values.IValue;
+import model.statements.IStmt;
+import model.values.StringValue;
 
 import java.io.BufferedReader;
 

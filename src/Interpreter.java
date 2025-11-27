@@ -1,17 +1,18 @@
 import view.TextMenu;
 import view.commands.ExitCommand;
 import view.commands.RunExample;
-import model.Statements.*;
-import model.Expressions.*;
-import model.Values.*;
-import model.Types.*;
+import model.statements.*;
+import model.expressions.*;
+import model.values.*;
+import model.types.*;
+import examples.ExamplePrograms;
 
 public class Interpreter {
     public static void main(String[] args) {
-        IStmt ex1 = createExample1();
-        IStmt ex2 = createExample2();
-        IStmt ex3 = createExample3();
-        IStmt ex4 = createExample4();
+        IStmt ex1 = ExamplePrograms.createExample1();
+        IStmt ex2 = ExamplePrograms.createExample2();
+        IStmt ex3 = ExamplePrograms.createExample3();
+        IStmt ex4 = ExamplePrograms.createExample4();
 
         TextMenu menu = new TextMenu();
 
@@ -23,94 +24,4 @@ public class Interpreter {
 
         menu.show();
     }
-
-    private static IStmt createExample1() {
-        return new CompStmt(
-                new VarDeclStmt("v", new IntType()),
-                new CompStmt(
-                        new AssignStmt("v", new ValueExpression(new IntValue(2))),
-                        new PrintStmt(new VariableExpression("v"))
-                )
-        );
-    }
-
-    private static IStmt createExample2() {
-        return new CompStmt(
-                new VarDeclStmt("a", new IntType()),
-                new CompStmt(
-                        new AssignStmt("a", new ArithmeticExpression('+',
-                                new ValueExpression(new IntValue(2)),
-                                new ArithmeticExpression('*',
-                                        new ValueExpression(new IntValue(3)),
-                                        new ValueExpression(new IntValue(5))
-                                )
-                        )),
-                        new CompStmt(
-                                new VarDeclStmt("b", new IntType()),
-                                new CompStmt(
-                                        new AssignStmt("b", new ArithmeticExpression('+',
-                                                new ArithmeticExpression('-',
-                                                        new VariableExpression("a"),
-                                                        new ArithmeticExpression('/',
-                                                                new ValueExpression(new IntValue(4)),
-                                                                new ValueExpression(new IntValue(2))
-                                                        )
-                                                ),
-                                                new ValueExpression(new IntValue(7))
-                                        )),
-                                        new PrintStmt(new VariableExpression("b"))
-                                )
-                        )
-                )
-        );
-    }
-
-    private static IStmt createExample3() {
-        return new CompStmt(
-                new VarDeclStmt("a", new BoolType()),
-                new CompStmt(
-                        new AssignStmt("a", new ValueExpression(new BoolValue(false))),
-                        new CompStmt(
-                                new VarDeclStmt("v", new IntType()),
-                                new CompStmt(
-                                        new IfStmt(
-                                                new VariableExpression("a"),
-                                                new AssignStmt("v", new ValueExpression(new IntValue(2))),
-                                                new AssignStmt("v", new ValueExpression(new IntValue(3)))
-                                        ),
-                                        new PrintStmt(new VariableExpression("v"))
-                                )
-                        )
-                )
-        );
-    }
-
-    private static IStmt createExample4() {
-        return new CompStmt(
-                new VarDeclStmt("varf", new StringType()),
-                new CompStmt(
-                        new AssignStmt("varf", new ValueExpression(new StringValue("test.in"))),
-                        new CompStmt(
-                                new OpenRFileStmt(new VariableExpression("varf")),
-                                new CompStmt(
-                                        new VarDeclStmt("varc", new IntType()),
-                                        new CompStmt(
-                                                new ReadFileStmt(new VariableExpression("varf"), "varc"),
-                                                new CompStmt(
-                                                        new PrintStmt(new VariableExpression("varc")),
-                                                        new CompStmt(
-                                                                new ReadFileStmt(new VariableExpression("varf"), "varc"),
-                                                                new CompStmt(
-                                                                        new PrintStmt(new VariableExpression("varc")),
-                                                                        new CloseRFileStmt(new VariableExpression("varf"))
-                                                                )
-                                                        )
-                                                )
-                                        )
-                                )
-                        )
-                )
-        );
-    }
-
 }

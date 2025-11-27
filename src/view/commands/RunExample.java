@@ -1,19 +1,19 @@
 package view.commands;
 
 import controller.Controller;
-import model.ADT.*;
+import model.adt.*;
 import model.ProgramState;
-import model.Statements.IStmt;
-import model.Values.IValue;
-import model.Values.StringValue;
+import model.statements.IStmt;
+import model.values.IValue;
+import model.values.StringValue;
 import repository.Repository;
 
 import java.io.BufferedReader;
 import java.util.Scanner;
 
 public class RunExample extends Command {
-    private IStmt program;
-    private String logFilePath;
+    private final IStmt program;
+    private final String logFilePath;
 
     public RunExample(String key, String description, IStmt program, String logFilePath) {
         super(key, description);
