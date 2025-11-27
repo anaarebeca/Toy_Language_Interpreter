@@ -2,6 +2,7 @@ package model.statements;
 
 import exceptions.MyException;
 import exceptions.StatementException;
+import exceptions.VisitorException;
 import model.ProgramState;
 import model.expressions.IExpression;
 import model.types.BoolType;
@@ -15,6 +16,14 @@ public class WhileStmt implements IStmt {
     public WhileStmt(IExpression condition, IStmt body) {
         this.condition = condition;
         this.body = body;
+    }
+
+    public IExpression getCondition() {
+        return condition;
+    }
+
+    public IStmt getBody() {
+        return body;
     }
 
     @Override
@@ -43,5 +52,10 @@ public class WhileStmt implements IStmt {
     @Override
     public String toString() {
         return "while (" + condition.toString() + ") " + body.toString();
+    }
+
+    @Override
+    public <T> T accept(IStmtVisitor<T> visitor, ProgramState state) throws VisitorException {
+        return visitor.visit(this, state);
     }
 }

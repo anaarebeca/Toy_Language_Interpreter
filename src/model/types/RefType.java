@@ -31,4 +31,9 @@ public class RefType implements IType {
     public String toString() {
         return "Ref(" + inner.toString() + ")";
     }
+
+    @Override
+    public <T> T accept(ITypeVisitor<T> visitor) {
+        return visitor.visit(this);
+    }
 }

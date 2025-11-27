@@ -1,5 +1,6 @@
 package model.statements;
 
+import exceptions.VisitorException;
 import model.ProgramState;
 import exceptions.MyException;
 import model.expressions.IExpression;
@@ -12,6 +13,10 @@ public class PrintStmt implements IStmt {
 
     public PrintStmt(IExpression expression) {
         this.expression = expression;
+    }
+
+    public IExpression getExpression() {
+        return expression;
     }
 
     @Override
@@ -31,4 +36,8 @@ public class PrintStmt implements IStmt {
         return "print(" + expression.toString() + ")";
     }
 
+    @Override
+    public <T> T accept(IStmtVisitor<T> visitor, ProgramState state) throws VisitorException {
+        return visitor.visit(this, state);
+    }
 }

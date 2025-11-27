@@ -1,8 +1,11 @@
 package model.statements;
 
 import exceptions.MyException;
+import exceptions.VisitorException;
 import model.expressions.IExpression;
 import model.ProgramState;
+import model.types.StringType;
+import model.utilities.TypeComparatorVisitor;
 import model.values.IValue;
 import model.values.StringValue;
 
@@ -18,11 +21,15 @@ public class CloseRFileStmt implements IStmt {
         this.fileExpression = fileExpression;
     }
 
+    public IExpression getExpression() {
+        return fileExpression;
+    }
+
     @Override
     public ProgramState execute(ProgramState state) throws MyException {
         IValue fileExpressionValue = this.fileExpression.eval(state.getSymTable(),state.getHeap());
 
-        if(!(fileExpressionValue instanceof IValue)) {
+        if (!fileExpressionValue.getType().accept(new TypeComparatorVisitor(new StringType()))) {
             throw new MyException("CloseRFile: file expression must evaluate to string");
         }
 
@@ -52,5 +59,10 @@ public class CloseRFileStmt implements IStmt {
     @Override
     public String toString() {
         return "CloseRFileStmt(" + this.fileExpression.toString() + ")";
+    }
+
+    @Override
+    public <T> T accept(IStmtVisitor<T> visitor, ProgramState state) throws VisitorException {
+        return visitor.visit(this, state);
     }
 }

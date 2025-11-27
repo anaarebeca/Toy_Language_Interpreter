@@ -1,6 +1,7 @@
 package model.statements;
 
 import exceptions.StatementException;
+import exceptions.VisitorException;
 import model.ProgramState;
 import model.types.IType;
 import model.values.IValue;
@@ -14,6 +15,14 @@ public class VarDeclStmt implements IStmt {
     public VarDeclStmt(String name, IType type) {
         this.name = name;
         this.type = type;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public IType getType() {
+        return type;
     }
 
     @Override
@@ -34,5 +43,10 @@ public class VarDeclStmt implements IStmt {
     @Override
     public String toString() {
         return type.toString() + " " + name;
+    }
+
+    @Override
+    public <T> T accept(IStmtVisitor<T> visitor, ProgramState state) throws VisitorException {
+        return visitor.visit(this, state);
     }
 }

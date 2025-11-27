@@ -3,10 +3,13 @@ package repository;
 import exceptions.MyException;
 import exceptions.RepositoryException;
 
+import exceptions.VisitorException;
 import model.adt.MyIStack;
 import model.ProgramState;
 import model.statements.CompStmt;
 import model.statements.IStmt;
+import model.utilities.StatementFormatterVisitor;
+import model.utilities.ValueFormatterVisitor;
 import model.values.IValue;
 import model.values.StringValue;
 
@@ -63,11 +66,14 @@ public class Repository implements IRepository {
         ProgramState currentState = this.getCrtPrg();
 
         try (PrintWriter logFile = new PrintWriter(new BufferedWriter(new FileWriter(logFilePath, true)))) {
+            StatementFormatterVisitor stmtFormatter = new StatementFormatterVisitor();
+            ValueFormatterVisitor valueFormatter = new ValueFormatterVisitor();
+
             logFile.println("**ExeStack:**");
             MyIStack<IStmt> stack = currentState.getExeStack();
             List<IStmt> reversedStack = stack.getReversed();
             for (IStmt stmt : reversedStack) {
-                String formattedStmt = formatStatementForLog(stmt);
+                String formattedStmt = stmt.accept(stmtFormatter, currentState);
                 logFile.println(formattedStmt);
             }
 
@@ -76,32 +82,37 @@ public class Repository implements IRepository {
             logFile.println("SymTable:");
             for (String key : currentState.getSymTable().getKeySet()) {
                 IValue value = currentState.getSymTable().getElem(key);
-                logFile.println(key + " --> " + value.toString());
+                String formattedValue = value.accept(valueFormatter);
+                logFile.println(key + " --> " + formattedValue);
             }
 
             logFile.println();
 
             logFile.println("Out:");
             for (IValue value : currentState.getOut().getAll()) {
-                logFile.println(value.toString());
+                String formattedValue = value.accept(valueFormatter);
+                logFile.println(formattedValue);
             }
 
             logFile.println();
 
             logFile.println("FileTable:");
             for (StringValue key : currentState.getFileTable().getKeySet()) {
-                logFile.println(key.toString());
+                logFile.println(key.accept(valueFormatter));
             }
 
             logFile.println();
 
             logFile.println("Heap:");
             for (Integer address : currentState.getHeap().getContent().keySet()) {
-                IValue value = currentState.getHeap().get(address);
-                logFile.println(address + " -> " + value.toString());
+                IValue value = currentState.getHeap().getContent().get(address);
+                String formattedValue = value.accept(valueFormatter);
+                logFile.println(address + " -> " + formattedValue);
             }
-            
-        } catch(IOException e) {
+
+            logFile.println();
+
+        } catch(IOException | VisitorException e) {
             throw new MyException("Repository: Cannot write to log file --> " + e.getMessage());
         }
     }

@@ -2,9 +2,11 @@ package model.statements;
 
 import exceptions.MyException;
 import exceptions.StatementException;
+import exceptions.VisitorException;
 import model.expressions.IExpression;
 import model.ProgramState;
 import model.types.IntType;
+import model.utilities.TypeComparatorVisitor;
 import model.values.IValue;
 import model.values.IntValue;
 import model.values.StringValue;
@@ -22,6 +24,14 @@ public class ReadFileStmt implements IStmt{
         this.variableName = variableName;
     }
 
+    public IExpression getExpression() {
+        return fileExpression;
+    }
+
+    public String getVariableName() {
+        return variableName;
+    }
+
     @Override
     public ProgramState execute(ProgramState state) throws MyException {
         if(!state.getSymTable().containsKey(this.variableName)) {
@@ -29,8 +39,9 @@ public class ReadFileStmt implements IStmt{
         }
 
         IValue variableValue = state.getSymTable().getElem(this.variableName);
-        if(!(variableValue.getType() instanceof IntType)) {
-            throw new StatementException("ReadFileStmt: variable " + this.variableName + " is not an integer, should be");
+
+        if (!variableValue.getType().accept(new TypeComparatorVisitor(new IntType()))) {
+            throw new StatementException("ReadFileStmt: variable is not an integer");
         }
 
         IValue fileExpressionValue = this.fileExpression.eval(state.getSymTable(),state.getHeap());
@@ -76,4 +87,8 @@ public class ReadFileStmt implements IStmt{
         return "readFile(" + this.fileExpression.toString() + ","  + this.variableName + ")";
     }
 
+    @Override
+    public <T> T accept(IStmtVisitor<T> visitor, ProgramState state) throws VisitorException {
+        return visitor.visit(this, state);
+    }
 }

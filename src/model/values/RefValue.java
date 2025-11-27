@@ -1,5 +1,6 @@
 package model.values;
 
+import exceptions.VisitorException;
 import model.types.IType;
 import model.types.RefType;
 
@@ -42,5 +43,10 @@ public class RefValue implements IValue {
     @Override
     public String toString() {
         return "(" + address + ", " + locationType.toString() + ")";
+    }
+
+    @Override
+    public <T> T accept(IValueVisitor<T> visitor) throws VisitorException {
+        return visitor.visit(this);
     }
 }

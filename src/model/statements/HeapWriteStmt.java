@@ -2,10 +2,12 @@ package model.statements;
 
 import exceptions.MyException;
 import exceptions.StatementException;
+import exceptions.VisitorException;
 import model.ProgramState;
 import model.expressions.IExpression;
 import model.types.IType;
 import model.types.RefType;
+import model.utilities.TypeComparatorVisitor;
 import model.values.IValue;
 import model.values.RefValue;
 import model.adt.MyIDictionary;
@@ -17,6 +19,14 @@ public class HeapWriteStmt implements IStmt {
     public HeapWriteStmt(String varName, IExpression expression) {
         this.varName = varName;
         this.expression = expression;
+    }
+
+    public String getVarName() {
+        return varName;
+    }
+
+    public IExpression getExpression() {
+        return expression;
     }
 
     @Override
@@ -45,9 +55,9 @@ public class HeapWriteStmt implements IStmt {
         }
 
         IValue exprValue = expression.eval(symTable, state.getHeap());
-        if (!exprValue.getType().equals(locationType)) {
-            throw new StatementException("HeapWriteStmt: Expression type " + exprValue.getType() +
-                    " doesn't match location type " + locationType);
+
+        if (!locationType.accept(new TypeComparatorVisitor(exprValue.getType()))) {
+            throw new StatementException("HeapWriteStmt: Expression type doesn't match location type");
         }
 
         state.getHeap().update(address, exprValue);
@@ -64,4 +74,10 @@ public class HeapWriteStmt implements IStmt {
     public String toString() {
         return "wH(" + varName + ", " + expression.toString() + ")";
     }
+
+    @Override
+    public <T> T accept(IStmtVisitor<T> visitor, ProgramState state) throws VisitorException {
+        return visitor.visit(this, state);
+    }
+
 }

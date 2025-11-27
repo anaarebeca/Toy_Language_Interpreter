@@ -1,5 +1,6 @@
 package model.statements;
 
+import exceptions.VisitorException;
 import model.ProgramState;
 import exceptions.MyException;
 
@@ -19,5 +20,10 @@ public class NopStmt implements IStmt {
     @Override
     public String toString() {
         return "NopStmt";
+    }
+
+    @Override
+    public <T> T accept(IStmtVisitor<T> visitor, ProgramState state) throws VisitorException {
+        return visitor.visit(this, state);
     }
 }

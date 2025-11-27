@@ -1,5 +1,6 @@
 package model.values;
 
+import exceptions.MyException;
 import model.types.IType;
 
 public interface IValue {
@@ -8,5 +9,5 @@ public interface IValue {
     boolean equals(Object other);
     String toString();
     IValue deepCopy();
-
+    <T> T accept(IValueVisitor<T> visitor) throws MyException;
 }

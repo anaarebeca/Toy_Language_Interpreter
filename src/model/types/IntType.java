@@ -22,4 +22,9 @@ public class IntType implements IType {
     public String toString() {
         return "Integer";
     }
+
+    @Override
+    public <T> T accept(ITypeVisitor<T> visitor) {
+        return visitor.visit(this);
+    }
 }

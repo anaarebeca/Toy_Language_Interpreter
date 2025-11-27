@@ -23,4 +23,8 @@ public class StringType implements IType {
         return "String";
     }
 
+    @Override
+    public <T> T accept(ITypeVisitor<T> visitor) {
+        return visitor.visit(this);
+    }
 }

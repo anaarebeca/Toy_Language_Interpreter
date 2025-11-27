@@ -1,8 +1,11 @@
 package model.statements;
 
 import exceptions.StatementException;
+import exceptions.VisitorException;
 import model.ProgramState;
 import model.expressions.IExpression;
+import model.types.ITypeVisitor;
+import model.utilities.TypeComparatorVisitor;
 import model.values.BoolValue;
 import model.types.BoolType;
 import exceptions.MyException;
@@ -20,12 +23,24 @@ public class IfStmt implements IStmt {
         this.elseStmt = elseStmt;
     }
 
+    public IExpression getCondition() {
+        return condition;
+    }
+
+    public IStmt getThenStmt() {
+        return thenStmt;
+    }
+
+    public  IStmt getElseStmt() {
+        return elseStmt;
+    }
+
     @Override
     public ProgramState execute(ProgramState state) throws MyException {
         IValue condValue = condition.eval(state.getSymTable(),state.getHeap());
 
-        if(!(condValue.getType() instanceof BoolType)) {
-            throw new StatementException("IfStmt: Condition is not boolean, should be");
+        if (!condValue.getType().accept(new TypeComparatorVisitor(new BoolType()))) {
+            throw new StatementException("IfStmt: Condition is not boolean");
         }
 
         boolean condBool=((BoolValue)condValue).getValue();
@@ -47,6 +62,11 @@ public class IfStmt implements IStmt {
     @Override
     public String toString(){
         return "if (" + condition.toString() + ") then " + thenStmt.toString() + " else " + elseStmt.toString();
+    }
+
+    @Override
+    public <T> T accept(IStmtVisitor<T> visitor, ProgramState state) throws VisitorException {
+        return visitor.visit(this, state);
     }
 
 }

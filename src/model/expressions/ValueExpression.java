@@ -1,5 +1,6 @@
 package model.expressions;
 
+import exceptions.VisitorException;
 import model.adt.MyIHeap;
 import model.values.IValue;
 import model.adt.MyIDictionary;
@@ -11,6 +12,10 @@ public class ValueExpression implements IExpression{
 
     public ValueExpression(IValue value){
         this.value = value;
+    }
+
+    public IValue getValue(){
+        return value;
     }
 
     @Override
@@ -28,4 +33,8 @@ public class ValueExpression implements IExpression{
         return value.toString();
     }
 
+    @Override
+    public <T> T accept(IExpressionVisitor<T> visitor, MyIDictionary<String, IValue> symTable, MyIHeap<Integer, IValue> heap) throws VisitorException {
+        return visitor.visit(this, symTable, heap);
+    }
 }

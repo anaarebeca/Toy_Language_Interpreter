@@ -1,5 +1,6 @@
 package model.expressions;
 
+import exceptions.VisitorException;
 import model.adt.MyIHeap;
 import model.values.IValue;
 import model.adt.MyIDictionary;
@@ -12,6 +13,10 @@ public class VariableExpression implements IExpression {
 
     public VariableExpression(String id) {
         this.id = id;
+    }
+
+    public String getId() {
+        return id;
     }
 
     @Override
@@ -33,4 +38,8 @@ public class VariableExpression implements IExpression {
         return this.id;
     }
 
+    @Override
+    public <T> T accept(IExpressionVisitor<T> visitor, MyIDictionary<String, IValue> symTable, MyIHeap<Integer, IValue> heap) throws VisitorException {
+        return visitor.visit(this, symTable, heap);
+    }
 }

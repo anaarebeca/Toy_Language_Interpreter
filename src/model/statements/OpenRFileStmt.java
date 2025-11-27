@@ -2,8 +2,11 @@ package model.statements;
 
 import exceptions.MyException;
 import exceptions.StatementException;
+import exceptions.VisitorException;
 import model.expressions.IExpression;
 import model.ProgramState;
+import model.types.StringType;
+import model.utilities.TypeComparatorVisitor;
 import model.values.IValue;
 import model.values.StringValue;
 
@@ -17,12 +20,16 @@ public class OpenRFileStmt implements IStmt{
         this.expression = expression;
     }
 
+    public IExpression getExpression() {
+        return expression;
+    }
+
     @Override
     public ProgramState execute(ProgramState state) throws MyException {
         IValue evalResult = expression.eval(state.getSymTable(),state.getHeap());
 
-        if(!(evalResult instanceof StringValue)) {
-            throw new StatementException("OpenRFileStmt: expression does not evaluate to string");
+        if (!evalResult.getType().accept(new TypeComparatorVisitor(new StringType()))) {
+            throw new StatementException("Expression does not evaluate to string");
         }
 
         StringValue fileNameValue = (StringValue) evalResult;
@@ -50,5 +57,10 @@ public class OpenRFileStmt implements IStmt{
     @Override
     public String toString() {
         return "openRFile(" + expression.toString() + ")";
+    }
+
+    @Override
+    public <T> T accept(IStmtVisitor<T> visitor, ProgramState state) throws VisitorException {
+        return visitor.visit(this, state);
     }
 }

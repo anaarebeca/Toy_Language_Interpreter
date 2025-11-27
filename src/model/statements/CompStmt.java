@@ -1,5 +1,6 @@
 package model.statements;
 
+import exceptions.VisitorException;
 import model.ProgramState;
 import exceptions.MyException;
 
@@ -36,5 +37,10 @@ public class CompStmt implements IStmt {
     @Override
     public String toString(){
         return "(" + this.first.toString() + "; " + this.second.toString() + ")";
+    }
+
+    @Override
+    public <T> T accept(IStmtVisitor<T> visitor, ProgramState state) throws VisitorException {
+        return visitor.visit(this, state);
     }
 }

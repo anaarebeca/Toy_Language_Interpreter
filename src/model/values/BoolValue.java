@@ -1,5 +1,6 @@
 package model.values;
 
+import exceptions.VisitorException;
 import model.types.IType;
 import model.types.BoolType;
 
@@ -43,4 +44,8 @@ public class BoolValue implements IValue {
         return false;
     }
 
+    @Override
+    public <T> T accept(IValueVisitor<T> visitor) throws VisitorException {
+        return visitor.visit(this);
+    }
 }

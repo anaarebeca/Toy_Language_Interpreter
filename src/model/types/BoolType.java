@@ -22,4 +22,9 @@ public class BoolType implements IType {
     public String toString() {
         return "Boolean";
     }
+
+    @Override
+    public <T> T accept(ITypeVisitor<T> visitor) {
+        return visitor.visit(this);
+    }
 }

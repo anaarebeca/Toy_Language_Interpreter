@@ -2,10 +2,12 @@ package model.statements;
 
 import exceptions.MyException;
 import exceptions.StatementException;
+import exceptions.VisitorException;
 import model.ProgramState;
 import model.expressions.IExpression;
 import model.types.IType;
 import model.types.RefType;
+import model.utilities.TypeComparatorVisitor;
 import model.values.IValue;
 import model.values.RefValue;
 import model.adt.MyIDictionary;
@@ -17,6 +19,14 @@ public class NewStmt implements IStmt {
     public NewStmt(String varName, IExpression expression) {
         this.varName = varName;
         this.expression = expression;
+    }
+
+    public String getVarName() {
+        return varName;
+    }
+
+    public IExpression getExpression() {
+        return expression;
     }
 
     @Override
@@ -36,9 +46,9 @@ public class NewStmt implements IStmt {
         IType locationType = varRefType.getInner();
 
         IValue exprValue = expression.eval(symTable, state.getHeap());
-        if (!exprValue.getType().equals(locationType)) {
-            throw new StatementException("NewStmt: Expression type " + exprValue.getType() +
-                    " doesn't match location type " + locationType);
+
+        if (!locationType.accept(new TypeComparatorVisitor(exprValue.getType()))) {
+            throw new StatementException("NewStmt: Expression type doesn't match location type");
         }
 
         int address = state.getHeap().allocate(exprValue);
@@ -56,5 +66,10 @@ public class NewStmt implements IStmt {
     @Override
     public String toString() {
         return "new(" + varName + ", " + expression.toString() + ")";
+    }
+
+    @Override
+    public <T> T accept(IStmtVisitor<T> visitor, ProgramState state) throws VisitorException {
+        return visitor.visit(this, state);
     }
 }

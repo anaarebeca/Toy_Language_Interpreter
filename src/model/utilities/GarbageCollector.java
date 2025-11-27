@@ -1,7 +1,6 @@
 package model.utilities;
 
 import model.values.IValue;
-import model.values.RefValue;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -23,6 +22,7 @@ public class GarbageCollector {
 
     public static HashMap<Integer, IValue> safeGarbageCollector(List<Integer> symTableAddr, HashMap<Integer, IValue> heap) {
         Set<Integer> reachable = new HashSet<>();
+        AddressExtractorVisitor extractor = new AddressExtractorVisitor();
 
         reachable.addAll(symTableAddr);
 
@@ -30,19 +30,26 @@ public class GarbageCollector {
         do {
             changed = false;
             for (Integer addr : new HashSet<>(reachable)) {
-                IValue value = heap.get(addr);
-                if (value instanceof RefValue) {
-                    int refAddr = ((RefValue) value).getAddr();
-                    if (refAddr != 0 && !reachable.contains(refAddr) && heap.containsKey(refAddr)) {
-                        reachable.add(refAddr);
-                        changed = true;
+                if (heap.containsKey(addr)) {
+                    IValue value = heap.get(addr);
+                    try {
+                        List<Integer> nestedAddresses = value.accept(extractor);
+                        for (Integer nestedAddr : nestedAddresses) {
+                            if (nestedAddr != 0 && !reachable.contains(nestedAddr) && heap.containsKey(nestedAddr)) {
+                                reachable.add(nestedAddr);
+                                changed = true;
+                            }
+                        }
+                    } catch (Exception e) {
+                        //SKIPPING HERE AGAIN
                     }
                 }
             }
         } while (changed);
 
+        final Set<Integer> finalReachable = reachable;
         return heap.entrySet().stream()
-                .filter(e -> reachable.contains(e.getKey()))
+                .filter(e -> finalReachable.contains(e.getKey()))
                 .collect(Collectors.toMap(
                         HashMap.Entry::getKey,
                         HashMap.Entry::getValue,
@@ -52,9 +59,15 @@ public class GarbageCollector {
     }
 
     public static List<Integer> getAddrFromSymTable(java.util.Collection<IValue> symTableValues) {
+        AddressExtractorVisitor extractor = new AddressExtractorVisitor();
         return symTableValues.stream()
-                .filter(v -> v instanceof RefValue)
-                .map(v -> ((RefValue) v).getAddr())
+                .flatMap(v -> {
+                    try {
+                        return v.accept(extractor).stream();
+                    } catch (Exception e) {
+                        return java.util.stream.Stream.empty();
+                    }
+                })
                 .collect(Collectors.toList());
     }
 }
