@@ -1,5 +1,6 @@
 package model.expressions;
 
+import model.adt.MyIHeap;
 import model.values.IValue;
 import model.values.BoolValue;
 import model.types.BoolType;
@@ -19,9 +20,9 @@ public class LogicalExpression implements IExpression {
     }
 
     @Override
-    public IValue eval(MyIDictionary<String, IValue> symbolTable) throws MyException {
-        IValue v1 = e1.eval(symbolTable);
-        IValue v2 = e2.eval(symbolTable);
+    public IValue eval(MyIDictionary<String, IValue> symbolTable, MyIHeap<Integer, IValue> heap) throws MyException {
+        IValue v1 = e1.eval(symbolTable, heap);
+        IValue v2 = e2.eval(symbolTable, heap);
 
         if(!(v1.getType() instanceof BoolType)) {
             throw new ExpressionException("LogicalExpression: first argument is not bool");

@@ -1,5 +1,6 @@
 package model.expressions;
 
+import model.adt.MyIHeap;
 import model.values.IValue;
 import model.adt.MyIDictionary;
 import exceptions.MyException;
@@ -14,7 +15,7 @@ public class VariableExpression implements IExpression {
     }
 
     @Override
-    public IValue eval(MyIDictionary<String,IValue> symbolTable) throws MyException {
+    public IValue eval(MyIDictionary<String,IValue> symbolTable, MyIHeap<Integer, IValue> heap) throws MyException {
         if(!symbolTable.containsKey(id)) {
             throw new ExpressionException("Variable " + id + " does not exist");
         }

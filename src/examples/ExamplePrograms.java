@@ -95,4 +95,74 @@ public class ExamplePrograms {
                 )
         );
     }
+
+    public static IStmt createHeapExample1() {
+        return new CompStmt(
+                new VarDeclStmt("v", new RefType(new IntType())),
+                new CompStmt(
+                        new NewStmt("v", new ValueExpression(new IntValue(20))),
+                        new PrintStmt(new HeapReadExpression(new VariableExpression("v")))
+                )
+        );
+    }
+
+    public static IStmt createHeapExample2() {
+        return new CompStmt(
+                new VarDeclStmt("v", new RefType(new IntType())),
+                new CompStmt(
+                        new NewStmt("v", new ValueExpression(new IntValue(20))),
+                        new CompStmt(
+                                new VarDeclStmt("a", new RefType(new RefType(new IntType()))),
+                                new CompStmt(
+                                        new NewStmt("a", new VariableExpression("v")),
+                                        new CompStmt(
+                                                new NewStmt("v", new ValueExpression(new IntValue(30))),
+                                                new PrintStmt(new HeapReadExpression(new HeapReadExpression(new VariableExpression("a"))))
+                                        )
+                                )
+                        )
+                )
+        );
+    }
+
+    public static IStmt createHeapExample3() {
+        return new CompStmt(
+                new VarDeclStmt("v", new RefType(new IntType())),
+                new CompStmt(
+                        new NewStmt("v", new ValueExpression(new IntValue(20))),
+                        new CompStmt(
+                                new PrintStmt(new HeapReadExpression(new VariableExpression("v"))),
+                                new CompStmt(
+                                        new HeapWriteStmt("v", new ValueExpression(new IntValue(30))),
+                                        new PrintStmt(new ArithmeticExpression('+',
+                                                new HeapReadExpression(new VariableExpression("v")),
+                                                new ValueExpression(new IntValue(5))
+                                        ))
+                                )
+                        )
+                )
+        );
+    }
+
+    public static IStmt createWhileExample() {
+        return new CompStmt(
+                new VarDeclStmt("v", new IntType()),
+                new CompStmt(
+                        new AssignStmt("v", new ValueExpression(new IntValue(4))),
+                        new CompStmt(
+                                new WhileStmt(
+                                        new RelationalExpression(">", new VariableExpression("v"), new ValueExpression(new IntValue(0))),
+                                        new CompStmt(
+                                                new PrintStmt(new VariableExpression("v")),
+                                                new AssignStmt("v", new ArithmeticExpression('-',
+                                                        new VariableExpression("v"),
+                                                        new ValueExpression(new IntValue(1))
+                                                ))
+                                        )
+                                ),
+                                new PrintStmt(new VariableExpression("v"))
+                        )
+                )
+        );
+    }
 }

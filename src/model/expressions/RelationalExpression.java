@@ -3,6 +3,7 @@ package model.expressions;
 import exceptions.ExpressionException;
 import exceptions.MyException;
 import model.adt.MyIDictionary;
+import model.adt.MyIHeap;
 import model.types.IntType;
 import model.values.BoolValue;
 import model.values.IValue;
@@ -20,9 +21,9 @@ public class RelationalExpression implements IExpression {
     }
 
     @Override
-    public IValue eval(MyIDictionary<String, IValue> symbolTable) throws MyException {
-        IValue v1 = e1.eval(symbolTable);
-        IValue v2 = e2.eval(symbolTable);
+    public IValue eval(MyIDictionary<String, IValue> symbolTable, MyIHeap<Integer, IValue> heap) throws MyException {
+        IValue v1 = e1.eval(symbolTable, heap);
+        IValue v2 = e2.eval(symbolTable, heap);
 
         if (!(v1.getType() instanceof IntType)) {
             throw new ExpressionException("RelationalExpression: First operand is not integer");

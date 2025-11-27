@@ -28,14 +28,21 @@ public class RunExample extends Command {
             System.out.print("Enter log file path for this execution: ");
             String userLogPath = scanner.nextLine();
 
-            MyIStack<IStmt> stack = new MyStack<>();
-            MyIDictionary<String, IValue> symTable = new MyDictionary<>();
-            MyIList<IValue> out = new MyList<>();
-            MyIDictionary<StringValue, BufferedReader> fileTable = new MyDictionary<>();
+            System.out.print("Use safe garbage collector? (true/false): ");
+            boolean useSafeGC = scanner.nextBoolean();
+            scanner.nextLine();
 
-            ProgramState state = new ProgramState(stack, symTable, out, program, fileTable);
+            MyIStack<IStmt> stack = new MyStack<IStmt>();
+            MyIDictionary<String, IValue> symTable = new MyDictionary<String, IValue>();
+            MyIList<IValue> out = new MyList<IValue>();
+            MyIDictionary<StringValue, BufferedReader> fileTable = new MyDictionary<StringValue, BufferedReader>();
+            MyIHeap<Integer, IValue> heap = new MyHeap();
+
+            ProgramState state = new ProgramState(stack, symTable, out, program, fileTable, heap);
             Repository repo = new Repository(state, userLogPath);
             Controller ctr = new Controller(repo);
+
+            ctr.setUseSafeGC(useSafeGC);
 
             ctr.allSteps();
         } catch (Exception e) {

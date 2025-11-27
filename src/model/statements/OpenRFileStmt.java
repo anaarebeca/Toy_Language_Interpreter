@@ -19,7 +19,7 @@ public class OpenRFileStmt implements IStmt{
 
     @Override
     public ProgramState execute(ProgramState state) throws MyException {
-        IValue evalResult = expression.eval(state.getSymTable());
+        IValue evalResult = expression.eval(state.getSymTable(),state.getHeap());
 
         if(!(evalResult instanceof StringValue)) {
             throw new StatementException("OpenRFileStmt: expression does not evaluate to string");

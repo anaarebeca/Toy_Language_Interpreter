@@ -33,7 +33,7 @@ public class ReadFileStmt implements IStmt{
             throw new StatementException("ReadFileStmt: variable " + this.variableName + " is not an integer, should be");
         }
 
-        IValue fileExpressionValue = this.fileExpression.eval(state.getSymTable());
+        IValue fileExpressionValue = this.fileExpression.eval(state.getSymTable(),state.getHeap());
         if(!(fileExpressionValue instanceof StringValue)) {
             throw new StatementException("ReadFileStmt: file expression doesn't evaluate to string, should");
         }

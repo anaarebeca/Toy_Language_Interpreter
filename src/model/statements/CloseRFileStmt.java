@@ -20,7 +20,7 @@ public class CloseRFileStmt implements IStmt {
 
     @Override
     public ProgramState execute(ProgramState state) throws MyException {
-        IValue fileExpressionValue = this.fileExpression.eval(state.getSymTable());
+        IValue fileExpressionValue = this.fileExpression.eval(state.getSymTable(),state.getHeap());
 
         if(!(fileExpressionValue instanceof IValue)) {
             throw new MyException("CloseRFile: file expression must evaluate to string");

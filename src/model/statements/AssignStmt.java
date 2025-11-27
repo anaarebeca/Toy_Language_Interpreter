@@ -23,7 +23,7 @@ public class AssignStmt implements IStmt {
             throw new StatementException("AssignStmt: variable " + id + " doesn't exist");
         }
 
-        IValue value = this.expression.eval(state.getSymTable());
+        IValue value = this.expression.eval(state.getSymTable(),state.getHeap());
         IType varType = state.getSymTable().getElem(id).getType();
 
         if(!value.getType().equals(varType)) {

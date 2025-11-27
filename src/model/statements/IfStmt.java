@@ -22,7 +22,7 @@ public class IfStmt implements IStmt {
 
     @Override
     public ProgramState execute(ProgramState state) throws MyException {
-        IValue condValue = condition.eval(state.getSymTable());
+        IValue condValue = condition.eval(state.getSymTable(),state.getHeap());
 
         if(!(condValue.getType() instanceof BoolType)) {
             throw new StatementException("IfStmt: Condition is not boolean, should be");

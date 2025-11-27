@@ -95,6 +95,12 @@ public class Repository implements IRepository {
 
             logFile.println();
 
+            logFile.println("Heap:");
+            for (Integer address : currentState.getHeap().getContent().keySet()) {
+                IValue value = currentState.getHeap().get(address);
+                logFile.println(address + " -> " + value.toString());
+            }
+            
         } catch(IOException e) {
             throw new MyException("Repository: Cannot write to log file --> " + e.getMessage());
         }

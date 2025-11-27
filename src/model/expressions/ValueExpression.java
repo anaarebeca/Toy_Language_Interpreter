@@ -1,5 +1,6 @@
 package model.expressions;
 
+import model.adt.MyIHeap;
 import model.values.IValue;
 import model.adt.MyIDictionary;
 import exceptions.ExpressionException;
@@ -13,7 +14,7 @@ public class ValueExpression implements IExpression{
     }
 
     @Override
-    public IValue eval(MyIDictionary<String,IValue> symbolTable) throws ExpressionException {
+    public IValue eval(MyIDictionary<String, IValue> symbolTable, MyIHeap<Integer, IValue> heap) throws ExpressionException {
         return value;
     }
 

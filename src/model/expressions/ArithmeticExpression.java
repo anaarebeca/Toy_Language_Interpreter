@@ -1,6 +1,7 @@
 package model.expressions;
 
 import exceptions.MyException;
+import model.adt.MyIHeap;
 import model.values.IValue;
 import model.values.IntValue;
 import model.types.IntType;
@@ -19,9 +20,9 @@ public class ArithmeticExpression implements IExpression {
     }
 
     @Override
-    public IValue eval(MyIDictionary<String, IValue> symbolTable) throws MyException {
-        IValue v1 = e1.eval(symbolTable);
-        IValue v2 = e2.eval(symbolTable);
+    public IValue eval(MyIDictionary<String, IValue> symbolTable, MyIHeap<Integer, IValue> heap) throws MyException {
+        IValue v1 = e1.eval(symbolTable, heap);
+        IValue v2 = e2.eval(symbolTable, heap);
 
         if(!(v1.getType() instanceof IntType)) {
             throw new ExpressionException("ArithmeticExpression: First argument is not integer");
