@@ -11,17 +11,17 @@ public class ToStringVisitor implements ITypeVisitor<String> {
 
     @Override
     public String visit(IntType type) {
-        return "int";
+        return "Integer";
     }
 
     @Override
     public String visit(BoolType type) {
-        return "bool";
+        return "Boolean";
     }
 
     @Override
     public String visit(StringType type) {
-        return "string";
+        return "String";
     }
 
     @Override

@@ -1,5 +1,5 @@
 package model.adt;
-
+//TODO: reuse addresses, deep copy locally, instanceof check to add for ref types
 import exceptions.MyException;
 import java.util.HashMap;
 

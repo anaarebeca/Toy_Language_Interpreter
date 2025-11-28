@@ -14,11 +14,11 @@ public class AddressExtractorVisitor implements IValueVisitor<List<Integer>> {
     private final MyIHeap<Integer, model.values.IValue> heap;
 
     public AddressExtractorVisitor() {
-        this.heap = null;  // For simple extraction (no heap following)
+        this.heap = null;
     }
 
     public AddressExtractorVisitor(MyIHeap<Integer, model.values.IValue> heap) {
-        this.heap = heap;  // For recursive extraction with heap following
+        this.heap = heap;
     }
 
     @Override

@@ -16,10 +16,10 @@ public class MyHeap implements MyIHeap<Integer, IValue> {
 
     @Override
     public Integer allocate(IValue value) {
-        int address = freeAddress;
-        heap.put(address, value);
-        freeAddress++;
-        return address;
+//        int address = freeAddress;
+        heap.put(freeAddress, value);
+  //      freeAddress++;
+        return freeAddress++;
     }
 
     @Override

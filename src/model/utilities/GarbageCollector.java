@@ -1,11 +1,10 @@
 package model.utilities;
 
 import model.values.IValue;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+
+import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class GarbageCollector {
 
@@ -58,14 +57,14 @@ public class GarbageCollector {
                 ));
     }
 
-    public static List<Integer> getAddrFromSymTable(java.util.Collection<IValue> symTableValues) {
+    public static List<Integer> getAddrFromSymTable(Collection<IValue> symTableValues) {
         AddressExtractorVisitor extractor = new AddressExtractorVisitor();
         return symTableValues.stream()
                 .flatMap(v -> {
                     try {
                         return v.accept(extractor).stream();
                     } catch (Exception e) {
-                        return java.util.stream.Stream.empty();
+                        return Stream.empty();
                     }
                 })
                 .collect(Collectors.toList());
