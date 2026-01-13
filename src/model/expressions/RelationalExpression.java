@@ -4,6 +4,8 @@ import exceptions.ExpressionException;
 import exceptions.MyException;
 import model.adt.MyIDictionary;
 import model.adt.MyIHeap;
+import model.types.BoolType;
+import model.types.IType;
 import model.types.IntType;
 import model.values.BoolValue;
 import model.values.IValue;
@@ -61,5 +63,20 @@ public class RelationalExpression implements IExpression {
     @Override
     public String toString() {
         return "(" + e1.toString() + " " + operator + " " + e2.toString() + ")";
+    }
+
+    @Override
+    public IType typecheck(MyIDictionary<String, IType> typeEnv) throws MyException {
+        IType typ1 = e1.typecheck(typeEnv);
+        IType typ2 = e2.typecheck(typeEnv);
+
+        if (!typ1.equals(new IntType())) {
+            throw new ExpressionException("RelationalExpression: First operand is not integer");
+        }
+        if (!typ2.equals(new IntType())) {
+            throw new ExpressionException("RelationalExpression: Second operand is not integer");
+        }
+
+        return new BoolType();
     }
 }

@@ -4,6 +4,8 @@ import exceptions.ExpressionException;
 import exceptions.MyException;
 import model.adt.MyIDictionary;
 import model.adt.MyIHeap;
+import model.types.IType;
+import model.types.RefType;
 import model.values.IValue;
 import model.values.RefValue;
 
@@ -44,5 +46,17 @@ public class HeapReadExpression implements IExpression {
     @Override
     public String toString() {
         return "rH(" + expression.toString() + ")";
+    }
+
+    @Override
+    public IType typecheck(MyIDictionary<String, IType> typeEnv) throws MyException {
+        IType typ = expression.typecheck(typeEnv);
+
+        if (typ instanceof RefType) {
+            RefType refType = (RefType) typ;
+            return refType.getInner();
+        } else {
+            throw new ExpressionException("HeapReadExpression: Argument is not a Ref Type");
+        }
     }
 }

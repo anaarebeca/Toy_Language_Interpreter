@@ -4,6 +4,7 @@ import controller.Controller;
 import model.adt.*;
 import model.ProgramState;
 import model.statements.IStmt;
+import model.types.IType;
 import model.values.IValue;
 import model.values.StringValue;
 import repository.Repository;
@@ -32,6 +33,11 @@ public class RunExample extends Command {
             boolean useSafeGC = scanner.nextBoolean();
             scanner.nextLine();
 
+            System.out.println("Type checking program...");
+            MyIDictionary<String, IType> typeEnv = new MyDictionary<>();
+            program.typecheck(typeEnv);
+            System.out.println("Type checking passed!");
+
             MyIStack<IStmt> stack = new MyStack<IStmt>();
             MyIDictionary<String, IValue> symTable = new MyDictionary<String, IValue>();
             MyIList<IValue> out = new MyList<IValue>();
@@ -43,8 +49,8 @@ public class RunExample extends Command {
             Controller ctr = new Controller(repo);
 
             ctr.setUseSafeGC(useSafeGC);
-
             ctr.allSteps();
+
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
             e.printStackTrace();

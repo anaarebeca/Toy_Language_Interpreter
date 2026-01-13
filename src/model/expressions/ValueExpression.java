@@ -1,6 +1,7 @@
 package model.expressions;
 
 import model.adt.MyIHeap;
+import model.types.IType;
 import model.values.IValue;
 import model.adt.MyIDictionary;
 import exceptions.ExpressionException;
@@ -28,4 +29,8 @@ public class ValueExpression implements IExpression{
         return value.toString();
     }
 
+    @Override
+    public IType typecheck(MyIDictionary<String, IType> typeEnv) {
+        return value.getType();
+    }
 }

@@ -37,15 +37,14 @@ public class NewStmt implements IStmt {
 
         IValue exprValue = expression.eval(symTable, state.getHeap());
         if (!exprValue.getType().equals(locationType)) {
-            throw new StatementException("NewStmt: Expression type " + exprValue.getType() +
-                    " doesn't match location type " + locationType);
+            throw new StatementException("NewStmt: Expression type " + exprValue.getType() + " doesn't match location type " + locationType);
         }
 
         int address = state.getHeap().allocate(exprValue);
         RefValue newRefValue = new RefValue(address, locationType);
         symTable.add(varName, newRefValue);
 
-        return state;
+        return null;
     }
 
     @Override
@@ -56,5 +55,17 @@ public class NewStmt implements IStmt {
     @Override
     public String toString() {
         return "new(" + varName + ", " + expression.toString() + ")";
+    }
+
+    @Override
+    public MyIDictionary<String, IType> typecheck(MyIDictionary<String, IType> typeEnv) throws MyException {
+        IType typeVar = typeEnv.getElem(this.varName);
+        IType typeExp = this.expression.typecheck(typeEnv);
+
+        if (!typeVar.equals(new RefType(typeExp))) {
+            throw new StatementException("NEW stmt: type mismatch");
+        }
+
+        return typeEnv;
     }
 }

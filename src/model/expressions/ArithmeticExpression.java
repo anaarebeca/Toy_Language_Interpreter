@@ -2,6 +2,7 @@ package model.expressions;
 
 import exceptions.MyException;
 import model.adt.MyIHeap;
+import model.types.IType;
 import model.values.IValue;
 import model.values.IntValue;
 import model.types.IntType;
@@ -61,4 +62,18 @@ public class ArithmeticExpression implements IExpression {
         return "(" + e1.toString() + " " + operator + " " + e2.toString() + ")";
     }
 
+    @Override
+    public IType typecheck(MyIDictionary<String, IType> typeEnv) throws MyException {
+        IType typ1 = e1.typecheck(typeEnv);
+        IType typ2 = e2.typecheck(typeEnv);
+
+        if (!typ1.equals(new IntType())) {
+            throw new ExpressionException("ArithmeticExpression: First argument is not integer");
+        }
+        if (!typ2.equals(new IntType())) {
+            throw new ExpressionException("ArithmeticExpression: Second argument is not integer");
+        }
+
+        return new IntType();
+    }
 }

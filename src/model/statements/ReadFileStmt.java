@@ -2,9 +2,12 @@ package model.statements;
 
 import exceptions.MyException;
 import exceptions.StatementException;
+import model.adt.MyIDictionary;
 import model.expressions.IExpression;
 import model.ProgramState;
+import model.types.IType;
 import model.types.IntType;
+import model.types.StringType;
 import model.values.IValue;
 import model.values.IntValue;
 import model.values.StringValue;
@@ -63,7 +66,7 @@ public class ReadFileStmt implements IStmt{
             throw new StatementException("ReadFileStmt: nonInt value in file");
         }
 
-        return state;
+        return null;
     }
 
     @Override
@@ -76,4 +79,18 @@ public class ReadFileStmt implements IStmt{
         return "readFile(" + this.fileExpression.toString() + ","  + this.variableName + ")";
     }
 
+    @Override
+    public MyIDictionary<String, IType> typecheck(MyIDictionary<String, IType> typeEnv) throws MyException {
+        IType fileType = fileExpression.typecheck(typeEnv);
+        if (!fileType.equals(new StringType())) {
+            throw new StatementException("ReadFileStmt: File expression must be string");
+        }
+
+        IType varType = typeEnv.getElem(variableName);
+        if (!varType.equals(new IntType())) {
+            throw new StatementException("ReadFileStmt: Variable " + variableName + " must be integer");
+        }
+
+        return typeEnv;
+    }
 }

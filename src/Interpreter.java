@@ -19,6 +19,9 @@ public class Interpreter {
         IStmt heapEx3 = ExamplePrograms.createHeapExample3();
         IStmt whileEx = ExamplePrograms.createWhileExample();
 
+        IStmt forkAssignmentEx = ExamplePrograms.createForkAssignmentExample();
+        IStmt wrongtypecheck =  ExamplePrograms.createWrongExample();
+
         TextMenu menu = new TextMenu();
 
         menu.addCommand(new ExitCommand("0", "exit"));
@@ -31,6 +34,9 @@ public class Interpreter {
         menu.addCommand(new RunExample("6", "Heap Example 2: Nested references", heapEx2, "log_heap2.txt"));
         menu.addCommand(new RunExample("7", "Heap Example 3: Heap writing", heapEx3, "log_heap3.txt"));
         menu.addCommand(new RunExample("8", "While Example", whileEx, "log_while.txt"));
+
+        menu.addCommand(new RunExample("9", "Assignment Fork Example", forkAssignmentEx, "log_fork1.txt"));
+        menu.addCommand(new RunExample("10", "Wrong Type checker check", wrongtypecheck, "log_wrongtype.txt"));
 
         menu.show();
     }

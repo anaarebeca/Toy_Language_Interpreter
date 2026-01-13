@@ -2,6 +2,7 @@ package model.statements;
 
 import exceptions.StatementException;
 import model.ProgramState;
+import model.adt.MyIDictionary;
 import model.expressions.IExpression;
 import model.values.IValue;
 import model.types.IType;
@@ -31,7 +32,7 @@ public class AssignStmt implements IStmt {
         }
 
         state.getSymTable().add(id, value);
-        return state;
+        return null;
     }
 
     @Override
@@ -42,5 +43,17 @@ public class AssignStmt implements IStmt {
     @Override
     public String toString() {
         return id + " = " + this.expression.toString();
+    }
+
+    @Override
+    public MyIDictionary<String, IType> typecheck(MyIDictionary<String, IType> typeEnv) throws MyException {
+        IType typeVar = typeEnv.getElem(this.id);
+        IType typeExp = this.expression.typecheck(typeEnv);
+
+        if (!typeVar.equals(typeExp)) {
+            throw new MyException("Assignment: type mismatch ");
+        }
+
+        return typeEnv;
     }
 }

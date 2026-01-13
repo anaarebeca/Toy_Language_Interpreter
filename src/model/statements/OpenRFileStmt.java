@@ -2,8 +2,11 @@ package model.statements;
 
 import exceptions.MyException;
 import exceptions.StatementException;
+import model.adt.MyIDictionary;
 import model.expressions.IExpression;
 import model.ProgramState;
+import model.types.IType;
+import model.types.StringType;
 import model.values.IValue;
 import model.values.StringValue;
 
@@ -39,7 +42,7 @@ public class OpenRFileStmt implements IStmt{
             throw new StatementException("OpenRFileStmt: Can't open file " + fileName + " --> " + e.getMessage(), e);
         }
 
-        return state;
+        return null;
     }
 
     @Override
@@ -50,5 +53,16 @@ public class OpenRFileStmt implements IStmt{
     @Override
     public String toString() {
         return "openRFile(" + expression.toString() + ")";
+    }
+
+    @Override
+    public MyIDictionary<String, IType> typecheck(MyIDictionary<String, IType> typeEnv) throws MyException {
+        IType typeExp = expression.typecheck(typeEnv);
+
+        if (!typeExp.equals(new StringType())) {
+            throw new StatementException("OpenRFileStmt: expression does not evaluate to string");
+        }
+
+        return typeEnv;
     }
 }

@@ -2,7 +2,9 @@ package model.statements;
 
 import model.ProgramState;
 import exceptions.MyException;
+import model.adt.MyIDictionary;
 import model.expressions.IExpression;
+import model.types.IType;
 import model.values.IValue;
 
 
@@ -18,7 +20,7 @@ public class PrintStmt implements IStmt {
     public ProgramState execute(ProgramState state) throws MyException {
         IValue value = expression.eval(state.getSymTable(),state.getHeap());
         state.getOut().add(value);
-        return state;
+        return null;
     }
 
     @Override
@@ -31,4 +33,9 @@ public class PrintStmt implements IStmt {
         return "print(" + expression.toString() + ")";
     }
 
+    @Override
+    public MyIDictionary<String, IType> typecheck(MyIDictionary<String, IType> typeEnv) throws MyException {
+        this.expression.typecheck(typeEnv);
+        return typeEnv;
+    }
 }

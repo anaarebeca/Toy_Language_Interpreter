@@ -5,6 +5,8 @@ import exceptions.DictionaryException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+
+import model.types.IType;
 import model.values.IValue;
 import model.expressions.IExpression;
 import model.statements.IStmt;
@@ -68,6 +70,10 @@ public class MyDictionary<K, V> implements MyIDictionary<K, V> {
             }
             else if (value instanceof IValue) {
                 copiedValue = (V) ((IValue) value).deepCopy();
+            }
+
+            else if (value instanceof IType) {
+                copiedValue = value;
             }
             else {
                 copiedValue = value;

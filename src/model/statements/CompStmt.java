@@ -2,6 +2,8 @@ package model.statements;
 
 import model.ProgramState;
 import exceptions.MyException;
+import model.adt.MyIDictionary;
+import model.types.IType;
 
 public class CompStmt implements IStmt {
 
@@ -25,7 +27,7 @@ public class CompStmt implements IStmt {
     public ProgramState execute(ProgramState state) throws MyException {
         state.getExeStack().push(this.second);
         state.getExeStack().push(this.first);
-        return state;
+        return null;
     }
 
     @Override
@@ -36,5 +38,10 @@ public class CompStmt implements IStmt {
     @Override
     public String toString(){
         return "(" + this.first.toString() + "; " + this.second.toString() + ")";
+    }
+
+    @Override
+    public MyIDictionary<String, IType> typecheck(MyIDictionary<String, IType> typeEnv) throws MyException {
+        return this.second.typecheck(this.first.typecheck(typeEnv));
     }
 }

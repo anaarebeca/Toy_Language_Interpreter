@@ -165,4 +165,44 @@ public class ExamplePrograms {
                 )
         );
     }
+
+    public static IStmt createForkAssignmentExample() {
+        return new CompStmt(
+                new VarDeclStmt("v", new IntType()),
+                new CompStmt(
+                        new VarDeclStmt("a", new RefType(new IntType())),
+                        new CompStmt(
+                                new AssignStmt("v", new ValueExpression(new IntValue(10))),
+                                new CompStmt(
+                                        new NewStmt("a", new ValueExpression(new IntValue(22))),
+                                        new CompStmt(
+                                                new ForkStmt(
+                                                        new CompStmt(
+                                                                new HeapWriteStmt("a", new ValueExpression(new IntValue(30))),
+                                                                new CompStmt(
+                                                                        new AssignStmt("v", new ValueExpression(new IntValue(32))),
+                                                                        new CompStmt(
+                                                                                new PrintStmt(new VariableExpression("v")),
+                                                                                new PrintStmt(new HeapReadExpression(new VariableExpression("a")))
+                                                                        )
+                                                                )
+                                                        )
+                                                ),
+                                                new CompStmt(
+                                                        new PrintStmt(new VariableExpression("v")),
+                                                        new PrintStmt(new HeapReadExpression(new VariableExpression("a")))
+                                                )
+                                        )
+                                )
+                        )
+                )
+        );
+    }
+
+    public static IStmt createWrongExample() {
+        return new CompStmt(
+                new VarDeclStmt("v", new RefType(new IntType())),
+                new NewStmt("v", new ValueExpression(new BoolValue(false)))  // ERROR: bool in int ref
+        );
+    }
 }

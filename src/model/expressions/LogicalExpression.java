@@ -7,6 +7,7 @@ import model.types.BoolType;
 import model.adt.MyIDictionary;
 import exceptions.MyException;
 import exceptions.ExpressionException;
+import model.types.IType;
 
 public class LogicalExpression implements IExpression {
 
@@ -54,4 +55,18 @@ public class LogicalExpression implements IExpression {
         return "(" + e1.toString() + " " + operator + " " + e2.toString() + ")";
     }
 
+    @Override
+    public IType typecheck(MyIDictionary<String, IType> typeEnv) throws MyException {
+        IType typ1 = e1.typecheck(typeEnv);
+        IType typ2 = e2.typecheck(typeEnv);
+
+        if (!typ1.equals(new BoolType())) {
+            throw new ExpressionException("LogicalExpression: First argument is not bool");
+        }
+        if (!typ2.equals(new BoolType())) {
+            throw new ExpressionException("LogicalExpression: Second argument is not bool");
+        }
+
+        return new BoolType();
+    }
 }

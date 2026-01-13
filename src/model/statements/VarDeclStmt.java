@@ -2,6 +2,7 @@ package model.statements;
 
 import exceptions.StatementException;
 import model.ProgramState;
+import model.adt.MyIDictionary;
 import model.types.IType;
 import model.values.IValue;
 import exceptions.MyException;
@@ -23,7 +24,7 @@ public class VarDeclStmt implements IStmt {
         }
         IValue defaultValue = type.getDefaultValue();
         state.getSymTable().add(name, defaultValue);
-        return state;
+        return null;
     }
 
     @Override
@@ -34,5 +35,16 @@ public class VarDeclStmt implements IStmt {
     @Override
     public String toString() {
         return type.toString() + " " + name;
+    }
+
+    @Override
+    public MyIDictionary<String, IType> typecheck(MyIDictionary<String, IType> typeEnv) throws MyException {
+        if (typeEnv.containsKey(name)) {
+            throw new StatementException("VarDeclStmt: variable " + name + " already exists");
+        }
+
+        typeEnv.add(name, type);
+
+        return typeEnv;
     }
 }

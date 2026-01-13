@@ -46,13 +46,12 @@ public class HeapWriteStmt implements IStmt {
 
         IValue exprValue = expression.eval(symTable, state.getHeap());
         if (!exprValue.getType().equals(locationType)) {
-            throw new StatementException("HeapWriteStmt: Expression type " + exprValue.getType() +
-                    " doesn't match location type " + locationType);
+            throw new StatementException("HeapWriteStmt: Expression type " + exprValue.getType() + " doesn't match location type " + locationType);
         }
 
         state.getHeap().update(address, exprValue);
 
-        return state;
+        return null;
     }
 
     @Override
@@ -63,5 +62,23 @@ public class HeapWriteStmt implements IStmt {
     @Override
     public String toString() {
         return "wH(" + varName + ", " + expression.toString() + ")";
+    }
+
+    @Override
+    public MyIDictionary<String, IType> typecheck(MyIDictionary<String, IType> typeEnv) throws MyException {
+        IType typeVar = typeEnv.getElem(this.varName);
+
+        if (!(typeVar instanceof RefType)) {
+            throw new StatementException("HeapWriteStmt: Variable " + this.varName + " must be RefType");
+        }
+
+        IType locationType = ((RefType) typeVar).getInner();
+        IType exprType = this.expression.typecheck(typeEnv);
+
+        if (!exprType.equals(locationType)) {
+            throw new StatementException("HeapWriteStmt: Expression type " + exprType + " doesn't match location type " + locationType);
+        }
+
+        return typeEnv;
     }
 }

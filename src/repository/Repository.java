@@ -1,5 +1,4 @@
 package repository;
-//TODO: VISITOR PATTERN
 import exceptions.MyException;
 import exceptions.RepositoryException;
 
@@ -19,14 +18,24 @@ import java.util.List;
 
 public class Repository implements IRepository {
 
-    private final List<ProgramState> programs;
-    private int currentIndex;
+    private List<ProgramState> programStates;
     private final String logFilePath;
 
     public Repository(ProgramState initialProgram, String logFilePath) {
-        this.programs = new ArrayList<>();
-        this.programs.add(initialProgram);
-        this.currentIndex = 0;
+        this.programStates = new ArrayList<>();
+        this.programStates.add(initialProgram);
+        this.logFilePath = logFilePath;
+
+        try{
+            PrintWriter writer = new PrintWriter(this.logFilePath);
+            writer.print("");
+        } catch (IOException e) {
+            System.out.println("Repository !!ERROR!!: Could not clear log file: " + e.getMessage());
+        }
+    }
+
+    public Repository(List<ProgramState> programStates, String logFilePath) {
+        this.programStates = new ArrayList<>(programStates);
         this.logFilePath = logFilePath;
 
         try{
@@ -38,33 +47,27 @@ public class Repository implements IRepository {
     }
 
     @Override
-    public ProgramState getCrtPrg() throws MyException {
-        if(this.currentIndex >= programs.size())
-            throw new RepositoryException("Repository: No such program");
-        return programs.get(this.currentIndex);
+    public List<ProgramState> getPrgList() {
+        return new ArrayList<>(this.programStates);
     }
 
     @Override
-    public void setCrtPrg(ProgramState program) {
-        if(currentIndex < programs.size()){
-            this.programs.set(this.currentIndex, program);
-        } else {
-            this.programs.add(program);
-        }
+    public void setPrgList(List<ProgramState> programStates) {
+        this.programStates = new ArrayList<>(programStates);
     }
 
     @Override
     public String toString() {
-        return "Repository: " + this.programs.size() + " programs, current: " + this.currentIndex + ", log: " + logFilePath;
+        return "Repository: " + this.programStates.size() + " programs, log: " + logFilePath;
     }
 
     @Override
-    public void logPrgStateExec() throws MyException {
-        ProgramState currentState = this.getCrtPrg();
-
+    public void logPrgStateExec(ProgramState state) throws MyException {
         try (PrintWriter logFile = new PrintWriter(new BufferedWriter(new FileWriter(logFilePath, true)))) {
-            logFile.println("**ExeStack:**");
-            MyIStack<IStmt> stack = currentState.getExeStack();
+            logFile.println("<> Thread ID: " + state.getId() + " <>");
+
+            logFile.println("ExeStack:");
+            MyIStack<IStmt> stack = state.getExeStack();
             List<IStmt> reversedStack = stack.getReversed();
             for (IStmt stmt : reversedStack) {
                 String formattedStmt = formatStatementForLog(stmt);
@@ -74,33 +77,36 @@ public class Repository implements IRepository {
             logFile.println();
 
             logFile.println("SymTable:");
-            for (String key : currentState.getSymTable().getKeySet()) {
-                IValue value = currentState.getSymTable().getElem(key);
+            for (String key : state.getSymTable().getKeySet()) {
+                IValue value = state.getSymTable().getElem(key);
                 logFile.println(key + " --> " + value.toString());
             }
 
             logFile.println();
 
             logFile.println("Out:");
-            for (IValue value : currentState.getOut().getAll()) {
+            for (IValue value : state.getOut().getAll()) {
                 logFile.println(value.toString());
             }
 
             logFile.println();
 
             logFile.println("FileTable:");
-            for (StringValue key : currentState.getFileTable().getKeySet()) {
+            for (StringValue key : state.getFileTable().getKeySet()) {
                 logFile.println(key.toString());
             }
 
             logFile.println();
 
             logFile.println("Heap:");
-            for (Integer address : currentState.getHeap().getContent().keySet()) {
-                IValue value = currentState.getHeap().get(address);
+            for (Integer address : state.getHeap().getContent().keySet()) {
+                IValue value = state.getHeap().get(address);
                 logFile.println(address + " -> " + value.toString());
             }
-            
+
+            logFile.println();
+            logFile.flush();
+
         } catch(IOException e) {
             throw new MyException("Repository: Cannot write to log file --> " + e.getMessage());
         }

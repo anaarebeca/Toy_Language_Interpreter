@@ -2,7 +2,9 @@ package model.statements;
 
 import exceptions.StatementException;
 import model.ProgramState;
+import model.adt.MyIDictionary;
 import model.expressions.IExpression;
+import model.types.IType;
 import model.values.BoolValue;
 import model.types.BoolType;
 import exceptions.MyException;
@@ -36,7 +38,7 @@ public class IfStmt implements IStmt {
             state.getExeStack().push(this.elseStmt);
         }
 
-        return state;
+        return null;
     }
 
     @Override
@@ -49,4 +51,17 @@ public class IfStmt implements IStmt {
         return "if (" + condition.toString() + ") then " + thenStmt.toString() + " else " + elseStmt.toString();
     }
 
+    @Override
+    public MyIDictionary<String, IType> typecheck(MyIDictionary<String, IType> typeEnv) throws MyException {
+        IType typeExp = condition.typecheck(typeEnv);
+
+        if (!typeExp.equals(new BoolType())) {
+            throw new StatementException("IfStmt: Condition is not bool, should be");
+        }
+
+        this.thenStmt.typecheck(typeEnv.deepCopy());
+        this.elseStmt.typecheck(typeEnv.deepCopy());
+
+        return typeEnv;
+    }
 }

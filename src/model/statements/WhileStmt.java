@@ -3,8 +3,10 @@ package model.statements;
 import exceptions.MyException;
 import exceptions.StatementException;
 import model.ProgramState;
+import model.adt.MyIDictionary;
 import model.expressions.IExpression;
 import model.types.BoolType;
+import model.types.IType;
 import model.values.BoolValue;
 import model.values.IValue;
 
@@ -32,7 +34,7 @@ public class WhileStmt implements IStmt {
             state.getExeStack().push(body);
         }
 
-        return state;
+        return null;
     }
 
     @Override
@@ -43,5 +45,18 @@ public class WhileStmt implements IStmt {
     @Override
     public String toString() {
         return "while (" + condition.toString() + ") " + body.toString();
+    }
+
+    @Override
+    public MyIDictionary<String, IType> typecheck(MyIDictionary<String, IType> typeEnv) throws MyException {
+        IType typeExp = condition.typecheck(typeEnv);
+
+        if (!typeExp.equals(new BoolType())) {
+            throw new StatementException("WhileStmt: Condition must be boolean");
+        }
+
+        body.typecheck(typeEnv.deepCopy());
+
+        return typeEnv;
     }
 }

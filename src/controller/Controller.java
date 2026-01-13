@@ -1,63 +1,116 @@
 package controller;
 
 import model.ProgramState;
-import model.statements.IStmt;
 import repository.IRepository;
 import exceptions.MyException;
-import exceptions.ControllerException;
 import model.utilities.GarbageCollector;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.*;
+import java.util.stream.Collectors;
 
 public class Controller implements IController {
 
     private IRepository repo;
     private boolean displayFlag;
     private boolean useSafeGC;
+    private ExecutorService executor;
 
     public Controller(IRepository repo) {
         this.repo = repo;
         this.displayFlag = false;
         this.useSafeGC = false;
+        this.executor = null;
     }
 
     @Override
-    public void oneStep() throws MyException {
-        ProgramState state = repo.getCrtPrg();
-        if(state.getExeStack().isEmpty()) {
-            throw new ControllerException("Controller: Program state stack is empty");
+    public List<ProgramState> removeCompletedPrg(List<ProgramState> iPrgList) {
+        return iPrgList.stream()
+                .filter(ProgramState::isNotCompleted)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public void oneStepForAllPrg(List<ProgramState> prgList) throws MyException {
+        prgList.forEach(prg -> {
+            try {
+                repo.logPrgStateExec(prg);
+            } catch (MyException e) {
+                System.out.println("Controller: logging error: " + e.getMessage());
+            }
+        });
+
+        List<Callable<ProgramState>> callableList = prgList.stream()
+                .map((ProgramState p) -> (Callable<ProgramState>)(() -> p.oneStep()))
+                .collect(Collectors.toList());
+
+        List<ProgramState> newPrograms = new ArrayList<>();
+        List<Integer> indicesToRemove = new ArrayList<>();
+
+        try {
+            List<Future<ProgramState>> futures = this.executor.invokeAll(callableList);
+
+            for (int i = 0; i < futures.size(); i++) {
+                try {
+                    ProgramState result = futures.get(i).get();
+                    if (result != null) {
+                        newPrograms.add(result);
+                    }
+                } catch (ExecutionException e) {
+                    System.out.println("Thread " + prgList.get(i).getId() + " failed: " + e.getCause().getMessage());
+                    indicesToRemove.add(i);
+                } catch (CancellationException e) {
+                    System.out.println("Thread " + prgList.get(i).getId() + " was cancelled");
+                    indicesToRemove.add(i);
+                } catch (InterruptedException e) {
+                    System.out.println("Thread " + prgList.get(i).getId() + " was interrupted");
+                    indicesToRemove.add(i);
+                    Thread.currentThread().interrupt();
+                }
+            }
+        } catch (InterruptedException e) {
+            throw new MyException("invokeAll interrupted: " + e.getMessage());
         }
 
-        IStmt curStmt = state.getExeStack().pop();
-        curStmt.execute(state);
-
-        if(displayFlag) {
-            displayState();
+        Collections.reverse(indicesToRemove);
+        for (int index : indicesToRemove) {
+            prgList.remove(index);
         }
+
+        prgList.addAll(newPrograms);
+
+        prgList.forEach(prg -> {
+            try {
+                this.repo.logPrgStateExec(prg);
+            } catch (MyException e) {
+                System.out.println("Logging error: " + e.getMessage());
+            }
+        });
+
+        this.repo.setPrgList(prgList);
     }
 
     @Override
     public void allSteps() throws MyException {
-        ProgramState state = repo.getCrtPrg();
-        repo.logPrgStateExec();
+        executor = Executors.newFixedThreadPool(2);
 
-        while(!state.getExeStack().isEmpty()) {
-            oneStep();
-            repo.logPrgStateExec();
+        List<ProgramState> prgList = removeCompletedPrg(repo.getPrgList());
 
-            List<Integer> addresses = GarbageCollector.getAddrFromSymTable(
-                    state.getSymTable().getValues().values()
-            );
+        while (!prgList.isEmpty()) {
+            conservativeGarbageCollector(prgList);
 
-            state.getHeap().setContent(
-                    useSafeGC
-                            ? GarbageCollector.safeGarbageCollector(addresses, state.getHeap().getContent())
-                            : GarbageCollector.unsafeGarbageCollector(addresses, state.getHeap().getContent())
-            );
-            repo.logPrgStateExec();
+            oneStepForAllPrg(prgList);
+
+            prgList = removeCompletedPrg(repo.getPrgList());
         }
 
-        if(displayFlag) {
+        executor.shutdownNow();
+
+        repo.setPrgList(prgList);
+
+        if (displayFlag) {
             displayState();
         }
     }
@@ -65,9 +118,25 @@ public class Controller implements IController {
     @Override
     public void displayState() {
         try {
-            System.out.println(this.repo.getCrtPrg().toString());
-        } catch (MyException e) {
-            System.out.println("Error displaying state: " + e.getMessage());
+            List<ProgramState> programs = repo.getPrgList();
+            if (programs.isEmpty()) {
+                System.out.println("No active programs.");
+                return;
+            }
+
+            System.out.println("<> Active Threads <>");
+            for (ProgramState program : programs) {
+                System.out.println(program.toString());
+            }
+
+            ProgramState first = programs.getFirst();
+            System.out.println("<> Shared Heap <>");
+            System.out.println(first.getHeap().toString());
+            System.out.println("<> Shared Out <>");
+            System.out.println(first.getOut().toString());
+
+        } catch (Exception e) {
+            System.out.println("Controller: Error displaying state: " + e.getMessage());
         }
     }
 
@@ -77,6 +146,27 @@ public class Controller implements IController {
 
     public void setUseSafeGC(boolean useSafeGC) {
         this.useSafeGC = useSafeGC;
+    }
+
+    private void conservativeGarbageCollector(List<ProgramState> programStates) {
+        if (programStates.isEmpty()) {
+            return;
+        }
+
+        List<Integer> allAddresses = new ArrayList<>();
+        for (ProgramState state : programStates) {
+            List<Integer> addresses = GarbageCollector.getAddrFromSymTable(state.getSymTable().getValues().values());
+            allAddresses.addAll(addresses);
+        }
+
+        ProgramState firstState = programStates.getFirst();
+
+        if (useSafeGC) {
+            firstState.getHeap().setContent(GarbageCollector.safeGarbageCollector(allAddresses, firstState.getHeap().getContent()));
+        } else {
+            firstState.getHeap().setContent(GarbageCollector.unsafeGarbageCollector(allAddresses, firstState.getHeap().getContent()));
+        }
+
     }
 }
 

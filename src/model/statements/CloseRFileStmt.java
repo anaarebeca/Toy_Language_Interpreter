@@ -1,8 +1,11 @@
 package model.statements;
 
 import exceptions.MyException;
+import model.adt.MyIDictionary;
 import model.expressions.IExpression;
 import model.ProgramState;
+import model.types.IType;
+import model.types.StringType;
 import model.values.IValue;
 import model.values.StringValue;
 
@@ -41,7 +44,7 @@ public class CloseRFileStmt implements IStmt {
 
         state.getFileTable().remove(fileNameValue);
 
-        return state;
+        return null;
     }
 
     @Override
@@ -52,5 +55,16 @@ public class CloseRFileStmt implements IStmt {
     @Override
     public String toString() {
         return "CloseRFileStmt(" + this.fileExpression.toString() + ")";
+    }
+
+    @Override
+    public MyIDictionary<String, IType> typecheck(MyIDictionary<String, IType> typeEnv) throws MyException {
+        IType typeExp = this.fileExpression.typecheck(typeEnv);
+
+        if (!typeExp.equals(new StringType())) {
+            throw new MyException("CloseRFileStmt: File expression must be string");
+        }
+
+        return typeEnv;
     }
 }

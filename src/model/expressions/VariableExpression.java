@@ -1,6 +1,7 @@
 package model.expressions;
 
 import model.adt.MyIHeap;
+import model.types.IType;
 import model.values.IValue;
 import model.adt.MyIDictionary;
 import exceptions.MyException;
@@ -33,4 +34,8 @@ public class VariableExpression implements IExpression {
         return this.id;
     }
 
+    @Override
+    public IType typecheck(MyIDictionary<String, IType> typeEnv) throws MyException {
+        return typeEnv.getElem(id); //already throws if key doesnt exist
+    }
 }
