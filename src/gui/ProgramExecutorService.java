@@ -55,8 +55,9 @@ public class ProgramExecutorService {
         MyIList<IValue> out = new MyList<>();
         MyIDictionary<StringValue, BufferedReader> fileTable = new MyDictionary<>();
         MyIHeap<Integer, IValue> heap = new MyHeap();
+        MyISemaphoreTable semaphoreTable = new MySemaphoreTable();
 
-        ProgramState state = new ProgramState(stack, symTable, out, selectedProgram, fileTable, heap);
+        ProgramState state = new ProgramState(stack, symTable, out, selectedProgram, fileTable, heap,  semaphoreTable);
         System.out.println("DEBUG: Created initial program state with ID: " + state.getId());
 
         List<ProgramState> programList = new ArrayList<>();
@@ -236,5 +237,12 @@ public class ProgramExecutorService {
             }
         }
         return false;
+    }
+
+    public Map<Integer, Pair<Integer, List<Integer>>> getSemaphoreContent() {
+        if (repository == null || repository.getPrgList().isEmpty()) {
+            return new HashMap<>();
+        }
+        return repository.getPrgList().getFirst().getSemaphoreTable().getContent();
     }
 }

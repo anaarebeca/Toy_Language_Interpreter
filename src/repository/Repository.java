@@ -2,8 +2,10 @@ package repository;
 import exceptions.MyException;
 import exceptions.RepositoryException;
 
+import model.adt.MyISemaphoreTable;
 import model.adt.MyIStack;
 import model.ProgramState;
+import model.adt.Pair;
 import model.statements.CompStmt;
 import model.statements.IStmt;
 import model.values.IValue;
@@ -15,6 +17,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class Repository implements IRepository {
 
@@ -102,6 +105,17 @@ public class Repository implements IRepository {
             for (Integer address : state.getHeap().getContent().keySet()) {
                 IValue value = state.getHeap().get(address);
                 logFile.println(address + " -> " + value.toString());
+            }
+
+            logFile.println();
+
+            logFile.println("SemaphoreTable:");
+            MyISemaphoreTable semaphoreTable = state.getSemaphoreTable();
+            Map<Integer, Pair<Integer, List<Integer>>> semaphoreContent = semaphoreTable.getContent();
+            for (Map.Entry<Integer, Pair<Integer, List<Integer>>> entry : semaphoreContent.entrySet()) {
+                logFile.println(entry.getKey() + " -> (" +
+                        entry.getValue().getFirst() + ", " +
+                        entry.getValue().getSecond().toString() + ")");
             }
 
             logFile.println();

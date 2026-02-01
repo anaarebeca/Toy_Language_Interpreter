@@ -39,6 +39,18 @@
             <Label text="Program State IDs:" style="-fx-font-weight: bold;"/>
             <ListView fx:id="prgStateIdsListView" prefHeight="100"/>
         </VBox>
+
+        <!-- NEW: Semaphore Table -->
+        <VBox spacing="10" prefWidth="300" HBox.hgrow="ALWAYS">
+            <Label text="Semaphore Table:" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="semaphoreTableView" prefHeight="200">
+                <columns>
+                    <TableColumn text="Index" fx:id="semaphoreIndexColumn"/>
+                    <TableColumn text="Value" fx:id="semaphoreValueColumn"/>
+                    <TableColumn text="List" fx:id="semaphoreListColumn"/>
+                </columns>
+            </TableView>
+        </VBox>
     </HBox>
 
     <HBox spacing="20" VBox.vgrow="ALWAYS">

@@ -26,6 +26,8 @@ public class MainFX extends Application {
         examplePrograms.add(ExamplePrograms.createWhileExample());
         examplePrograms.add(ExamplePrograms.createForkAssignmentExample());
         examplePrograms.add(ExamplePrograms.createWrongExample());
+        examplePrograms.add(ExamplePrograms.createSwitchExample());
+        examplePrograms.add(ExamplePrograms.createSemaphoreExample());
 
         ProgramExecutorService service = new ProgramExecutorService(examplePrograms);
 

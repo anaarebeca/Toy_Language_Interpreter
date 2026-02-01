@@ -7,6 +7,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
+import model.adt.Pair;
 import model.values.IValue;
 import model.values.StringValue;
 
@@ -27,6 +28,13 @@ public class ProgramExecutorController {
     @FXML private TableColumn<SymTableEntry, String> symVarNameColumn;
     @FXML private TableColumn<SymTableEntry, String> symValueColumn;
     @FXML private ListView<String> exeStackListView;
+
+    // NEW: Semaphore Table components
+    @FXML private TableView<SemaphoreEntry> semaphoreTableView;
+    @FXML private TableColumn<SemaphoreEntry, String> semaphoreIndexColumn;
+    @FXML private TableColumn<SemaphoreEntry, String> semaphoreValueColumn;
+    @FXML private TableColumn<SemaphoreEntry, String> semaphoreListColumn;
+
     @FXML private Button runOneStepButton;
     @FXML private Button runAllStepsButton;
     @FXML private Button backButton;
@@ -45,6 +53,23 @@ public class ProgramExecutorController {
 
         public String getAddress() { return address.get(); }
         public String getValue() { return value.get(); }
+    }
+
+    // NEW: Semaphore Entry class
+    public static class SemaphoreEntry {
+        private final SimpleStringProperty index;
+        private final SimpleStringProperty value;
+        private final SimpleStringProperty list;
+
+        public SemaphoreEntry(String index, String value, String list) {
+            this.index = new SimpleStringProperty(index);
+            this.value = new SimpleStringProperty(value);
+            this.list = new SimpleStringProperty(list);
+        }
+
+        public String getIndex() { return index.get(); }
+        public String getValue() { return value.get(); }
+        public String getList() { return list.get(); }
     }
 
     public static class SymTableEntry {
@@ -70,6 +95,11 @@ public class ProgramExecutorController {
 
         symVarNameColumn.setCellValueFactory(new PropertyValueFactory<>("variable"));
         symValueColumn.setCellValueFactory(new PropertyValueFactory<>("value"));
+
+        // NEW: Set up Semaphore Table columns
+        semaphoreIndexColumn.setCellValueFactory(new PropertyValueFactory<>("index"));
+        semaphoreValueColumn.setCellValueFactory(new PropertyValueFactory<>("value"));
+        semaphoreListColumn.setCellValueFactory(new PropertyValueFactory<>("list"));
 
         // Set up button actions
         runOneStepButton.setOnAction(event -> handleRunOneStep());
@@ -114,6 +144,9 @@ public class ProgramExecutorController {
 
             // 6. SymTable and ExeStack for selected program state
             updateSelectedProgramStateData();
+
+            // NEW: 7. Semaphore Table
+            updateSemaphoreTable();
 
         } catch (Exception e) {
             System.out.println("Error updating data: " + e.getMessage());
@@ -197,6 +230,26 @@ public class ProgramExecutorController {
         } catch (Exception e) {
             System.out.println("Error updating selected program state: " + e.getMessage());
         }
+    }
+
+    // NEW: Update Semaphore Table
+    private void updateSemaphoreTable() {
+        Map<Integer, Pair<Integer, List<Integer>>> semaphoreContent = service.getSemaphoreContent();
+        ObservableList<SemaphoreEntry> semaphoreData = FXCollections.observableArrayList();
+
+        for (Map.Entry<Integer, Pair<Integer, List<Integer>>> entry : semaphoreContent.entrySet()) {
+            int index = entry.getKey();
+            int value = entry.getValue().getFirst();
+            List<Integer> list = entry.getValue().getSecond();
+
+            semaphoreData.add(new SemaphoreEntry(
+                    String.valueOf(index),
+                    String.valueOf(value),
+                    list.toString()
+            ));
+        }
+
+        semaphoreTableView.setItems(semaphoreData);
     }
 
     private void handleRunOneStep() {

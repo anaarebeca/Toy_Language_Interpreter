@@ -26,7 +26,9 @@ public class ForkStmt implements IStmt {
         MyIDictionary<StringValue, BufferedReader> shrFileTable = state.getFileTable();
         MyIHeap<Integer, IValue> shrHeap = state.getHeap();
 
-        return new ProgramState(newStack, clonedSymbolTable, shrOut, this.statement.deepCopy(), shrFileTable, shrHeap);
+        MyISemaphoreTable shrSemaphoreTable = state.getSemaphoreTable();
+
+        return new ProgramState(newStack, clonedSymbolTable, shrOut, this.statement.deepCopy(), shrFileTable, shrHeap, shrSemaphoreTable);
     }
 
     @Override

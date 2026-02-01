@@ -43,8 +43,9 @@ public class RunExample extends Command {
             MyIList<IValue> out = new MyList<IValue>();
             MyIDictionary<StringValue, BufferedReader> fileTable = new MyDictionary<StringValue, BufferedReader>();
             MyIHeap<Integer, IValue> heap = new MyHeap();
+            MyISemaphoreTable semaphoreTable = new MySemaphoreTable();
 
-            ProgramState state = new ProgramState(stack, symTable, out, program, fileTable, heap);
+            ProgramState state = new ProgramState(stack, symTable, out, program, fileTable, heap, semaphoreTable);
             Repository repo = new Repository(state, userLogPath);
             Controller ctr = new Controller(repo);
 

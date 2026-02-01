@@ -2,10 +2,7 @@ package model;
 
 
 import exceptions.MyException;
-import model.adt.MyIDictionary;
-import model.adt.MyIHeap;
-import model.adt.MyIList;
-import model.adt.MyIStack;
+import model.adt.*;
 import model.values.IValue;
 import model.statements.IStmt;
 import model.values.StringValue;
@@ -19,6 +16,7 @@ public class ProgramState {
     private final IStmt originalProgram;
     private final MyIDictionary<StringValue, BufferedReader> fileTable;
     private final MyIHeap<Integer, IValue> heap;
+    private final MyISemaphoreTable semaphoreTable;
     private final int id;
     private static int nextID = 1;
 
@@ -26,7 +24,7 @@ public class ProgramState {
         return nextID++;
     }
 
-    public ProgramState(MyIStack<IStmt> stack, MyIDictionary<String, IValue> symTable, MyIList<IValue> out, IStmt program, MyIDictionary<StringValue,BufferedReader> fileTable, MyIHeap<Integer,IValue> heap) throws MyException {
+    public ProgramState(MyIStack<IStmt> stack, MyIDictionary<String, IValue> symTable, MyIList<IValue> out, IStmt program, MyIDictionary<StringValue,BufferedReader> fileTable, MyIHeap<Integer,IValue> heap, MyISemaphoreTable semaphoreTable) throws MyException {
         this.exeStack = stack;
         this.symbolTable = symTable;
         this.out = out;
@@ -35,15 +33,17 @@ public class ProgramState {
         this.heap = heap;
         this.id = generateID();
         this.exeStack.push(program);
+        this.semaphoreTable = semaphoreTable;
     }
 
-    public ProgramState(MyIStack<IStmt> stack, MyIDictionary<String, IValue> symTable, MyIList<IValue> out, IStmt program, MyIDictionary<StringValue,BufferedReader> fileTable, MyIHeap<Integer,IValue> heap, int id) throws MyException {
+    public ProgramState(MyIStack<IStmt> stack, MyIDictionary<String, IValue> symTable, MyIList<IValue> out, IStmt program, MyIDictionary<StringValue,BufferedReader> fileTable, MyIHeap<Integer,IValue> heap, MyISemaphoreTable semaphoreTable, int id) throws MyException {
         this.exeStack = stack;
         this.symbolTable = symTable;
         this.out = out;
         this.originalProgram = program;
         this.fileTable = fileTable;
         this.heap = heap;
+        this.semaphoreTable = semaphoreTable;
         this.id = id;
         this.exeStack.push(program);
     }
@@ -54,6 +54,7 @@ public class ProgramState {
     public IStmt getOriginalProgram() { return originalProgram; }
     public MyIDictionary<StringValue, BufferedReader> getFileTable() { return fileTable; }
     public MyIHeap<Integer, IValue> getHeap() { return heap; }
+    public MyISemaphoreTable getSemaphoreTable() { return semaphoreTable; }
     public int getId() { return id; }
 
     @Override
@@ -63,7 +64,8 @@ public class ProgramState {
                 "Symbol Table:\n" + symbolTable.toString() + "\n" +
                 "Output:\n" + out.toString() + "\n" +
                 "File Table:\n" + fileTable.toString() + "\n" +
-                "Heap:\n" + heap.toString() + "\n";
+                "Heap:\n" + heap.toString() + "\n" +
+                "Semaphore Table:\n" + semaphoreTable.toString() + "\n";
     }
 
     public boolean isNotCompleted(){
