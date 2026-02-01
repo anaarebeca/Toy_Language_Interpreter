@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="gui.ProgramChooserController"
+            prefHeight="400.0" prefWidth="600.0"
+            stylesheets="@dark-theme.css">
+
+    <VBox spacing="15" alignment="TOP_CENTER" AnchorPane.topAnchor="20" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20">
+        <Label text="Select Program to Execute" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+        <ListView fx:id="programsListView" prefHeight="250" prefWidth="550"/>
+
+        <HBox spacing="20" alignment="CENTER">
+            <Button text="Load Program" fx:id="loadButton" prefWidth="200" style="-fx-font-size: 14px;"/>
+            <Button text="Exit" fx:id="exitButton" prefWidth="180" style="-fx-font-size: 14px;"/>
+        </HBox>
+    </VBox>
+
+</AnchorPane>

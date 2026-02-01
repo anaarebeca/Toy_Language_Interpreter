@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="gui.ProgramExecutorController"
+      spacing="10"
+      style="-fx-padding: 10;"
+      stylesheets="@dark-theme.css">
+
+    <Label text="Program Executor" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+    <Label text="Click 'Run One Step' to execute program step by step" style="-fx-font-style: italic;"/>
+
+    <HBox spacing="10">
+        <Label text="Number of Program States:"/>
+        <TextField fx:id="prgStatesCountField" prefWidth="150" editable="false"/>
+    </HBox>
+
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <VBox spacing="10" prefWidth="300" HBox.hgrow="ALWAYS">
+            <Label text="Heap Table:" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="heapTableView" prefHeight="200">
+                <columns>
+                    <TableColumn text="Address" fx:id="heapAddressColumn"/>
+                    <TableColumn text="Value" fx:id="heapValueColumn"/>
+                </columns>
+            </TableView>
+
+            <Label text="Output:" style="-fx-font-weight: bold;"/>
+            <ListView fx:id="outputListView" prefHeight="150"/>
+        </VBox>
+
+        <VBox spacing="10" prefWidth="300" HBox.hgrow="ALWAYS">
+            <Label text="File Table:" style="-fx-font-weight: bold;"/>
+            <ListView fx:id="fileTableListView" prefHeight="100"/>
+
+            <Label text="Program State IDs:" style="-fx-font-weight: bold;"/>
+            <ListView fx:id="prgStateIdsListView" prefHeight="100"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <VBox spacing="10" prefWidth="300" HBox.hgrow="ALWAYS">
+            <Label text="Selected Program State SymTable:" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="symTableView" prefHeight="150">
+                <columns>
+                    <TableColumn text="Variable" fx:id="symVarNameColumn"/>
+                    <TableColumn text="Value" fx:id="symValueColumn"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox spacing="10" prefWidth="300" HBox.hgrow="ALWAYS">
+            <Label text="Selected Program State Execution Stack:" style="-fx-font-weight: bold;"/>
+            <ListView fx:id="exeStackListView" prefHeight="150"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Run One Step" fx:id="runOneStepButton" prefWidth="150" style="-fx-font-size: 14px;"/>
+        <Button text="Run All Steps" fx:id="runAllStepsButton" prefWidth="150" style="-fx-font-size: 14px;"/>
+        <Button text="Back to Main Menu" fx:id="backButton" prefWidth="200" style="-fx-font-size: 14px;"/>
+    </HBox>
+
+</VBox>

@@ -1,0 +1,504 @@
+<> Thread ID: 2 <>
+ExeStack:
+Integer v
+Ref(Integer) a
+v = 10
+new(a, 22)
+fork((wH(a, 30); (v = 32; (print(v); print(rH(a))))))
+print(v)
+print(rH(a))
+
+SymTable:
+
+Out:
+
+FileTable:
+
+Heap:
+
+<> Thread ID: 2 <>
+ExeStack:
+Integer v
+Ref(Integer) a
+v = 10
+new(a, 22)
+fork((wH(a, 30); (v = 32; (print(v); print(rH(a))))))
+print(v)
+print(rH(a))
+
+SymTable:
+
+Out:
+
+FileTable:
+
+Heap:
+
+<> Thread ID: 2 <>
+ExeStack:
+Integer v
+Ref(Integer) a
+v = 10
+new(a, 22)
+fork((wH(a, 30); (v = 32; (print(v); print(rH(a))))))
+print(v)
+print(rH(a))
+
+SymTable:
+
+Out:
+
+FileTable:
+
+Heap:
+
+<> Thread ID: 2 <>
+ExeStack:
+Ref(Integer) a
+v = 10
+new(a, 22)
+fork((wH(a, 30); (v = 32; (print(v); print(rH(a))))))
+print(v)
+print(rH(a))
+
+SymTable:
+v --> 0
+
+Out:
+
+FileTable:
+
+Heap:
+
+<> Thread ID: 2 <>
+ExeStack:
+Ref(Integer) a
+v = 10
+new(a, 22)
+fork((wH(a, 30); (v = 32; (print(v); print(rH(a))))))
+print(v)
+print(rH(a))
+
+SymTable:
+v --> 0
+
+Out:
+
+FileTable:
+
+Heap:
+
+<> Thread ID: 2 <>
+ExeStack:
+Ref(Integer) a
+v = 10
+new(a, 22)
+fork((wH(a, 30); (v = 32; (print(v); print(rH(a))))))
+print(v)
+print(rH(a))
+
+SymTable:
+v --> 0
+
+Out:
+
+FileTable:
+
+Heap:
+
+<> Thread ID: 2 <>
+ExeStack:
+Ref(Integer) a
+v = 10
+new(a, 22)
+fork((wH(a, 30); (v = 32; (print(v); print(rH(a))))))
+print(v)
+print(rH(a))
+
+SymTable:
+v --> 0
+
+Out:
+
+FileTable:
+
+Heap:
+
+<> Thread ID: 2 <>
+ExeStack:
+v = 10
+new(a, 22)
+fork((wH(a, 30); (v = 32; (print(v); print(rH(a))))))
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (0, Integer)
+v --> 0
+
+Out:
+
+FileTable:
+
+Heap:
+
+<> Thread ID: 2 <>
+ExeStack:
+v = 10
+new(a, 22)
+fork((wH(a, 30); (v = 32; (print(v); print(rH(a))))))
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (0, Integer)
+v --> 0
+
+Out:
+
+FileTable:
+
+Heap:
+
+<> Thread ID: 2 <>
+ExeStack:
+v = 10
+new(a, 22)
+fork((wH(a, 30); (v = 32; (print(v); print(rH(a))))))
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (0, Integer)
+v --> 0
+
+Out:
+
+FileTable:
+
+Heap:
+
+<> Thread ID: 2 <>
+ExeStack:
+v = 10
+new(a, 22)
+fork((wH(a, 30); (v = 32; (print(v); print(rH(a))))))
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (0, Integer)
+v --> 0
+
+Out:
+
+FileTable:
+
+Heap:
+
+<> Thread ID: 2 <>
+ExeStack:
+new(a, 22)
+fork((wH(a, 30); (v = 32; (print(v); print(rH(a))))))
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (0, Integer)
+v --> 10
+
+Out:
+
+FileTable:
+
+Heap:
+
+<> Thread ID: 2 <>
+ExeStack:
+new(a, 22)
+fork((wH(a, 30); (v = 32; (print(v); print(rH(a))))))
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (0, Integer)
+v --> 10
+
+Out:
+
+FileTable:
+
+Heap:
+
+<> Thread ID: 2 <>
+ExeStack:
+new(a, 22)
+fork((wH(a, 30); (v = 32; (print(v); print(rH(a))))))
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (0, Integer)
+v --> 10
+
+Out:
+
+FileTable:
+
+Heap:
+
+<> Thread ID: 2 <>
+ExeStack:
+new(a, 22)
+fork((wH(a, 30); (v = 32; (print(v); print(rH(a))))))
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (0, Integer)
+v --> 10
+
+Out:
+
+FileTable:
+
+Heap:
+
+<> Thread ID: 2 <>
+ExeStack:
+fork((wH(a, 30); (v = 32; (print(v); print(rH(a))))))
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (1, Integer)
+v --> 10
+
+Out:
+
+FileTable:
+
+Heap:
+1 -> 22
+
+<> Thread ID: 2 <>
+ExeStack:
+fork((wH(a, 30); (v = 32; (print(v); print(rH(a))))))
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (1, Integer)
+v --> 10
+
+Out:
+
+FileTable:
+
+Heap:
+1 -> 22
+
+<> Thread ID: 2 <>
+ExeStack:
+fork((wH(a, 30); (v = 32; (print(v); print(rH(a))))))
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (1, Integer)
+v --> 10
+
+Out:
+
+FileTable:
+
+Heap:
+1 -> 22
+
+<> Thread ID: 2 <>
+ExeStack:
+fork((wH(a, 30); (v = 32; (print(v); print(rH(a))))))
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (1, Integer)
+v --> 10
+
+Out:
+
+FileTable:
+
+Heap:
+1 -> 22
+
+<> Thread ID: 2 <>
+ExeStack:
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (1, Integer)
+v --> 10
+
+Out:
+
+FileTable:
+
+Heap:
+1 -> 22
+
+<> Thread ID: 3 <>
+ExeStack:
+wH(a, 30)
+v = 32
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (1, Integer)
+v --> 10
+
+Out:
+
+FileTable:
+
+Heap:
+1 -> 22
+
+<> Thread ID: 2 <>
+ExeStack:
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (1, Integer)
+v --> 10
+
+Out:
+
+FileTable:
+
+Heap:
+1 -> 22
+
+<> Thread ID: 3 <>
+ExeStack:
+wH(a, 30)
+v = 32
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (1, Integer)
+v --> 10
+
+Out:
+
+FileTable:
+
+Heap:
+1 -> 22
+
+<> Thread ID: 2 <>
+ExeStack:
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (1, Integer)
+v --> 10
+
+Out:
+
+FileTable:
+
+Heap:
+1 -> 22
+
+<> Thread ID: 3 <>
+ExeStack:
+wH(a, 30)
+v = 32
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (1, Integer)
+v --> 10
+
+Out:
+
+FileTable:
+
+Heap:
+1 -> 22
+
+<> Thread ID: 2 <>
+ExeStack:
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (1, Integer)
+v --> 10
+
+Out:
+
+FileTable:
+
+Heap:
+1 -> 22
+
+<> Thread ID: 3 <>
+ExeStack:
+wH(a, 30)
+v = 32
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (1, Integer)
+v --> 10
+
+Out:
+
+FileTable:
+
+Heap:
+1 -> 22
+
+<> Thread ID: 2 <>
+ExeStack:
+print(rH(a))
+
+SymTable:
+a --> (1, Integer)
+v --> 10
+
+Out:
+10
+
+FileTable:
+
+Heap:
+1 -> 30
+
+<> Thread ID: 3 <>
+ExeStack:
+v = 32
+print(v)
+print(rH(a))
+
+SymTable:
+a --> (1, Integer)
+v --> 10
+
+Out:
+10
+
+FileTable:
+
+Heap:
+1 -> 30
+

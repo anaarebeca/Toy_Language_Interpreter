@@ -34,6 +34,16 @@ public class Controller implements IController {
 
     @Override
     public void oneStepForAllPrg(List<ProgramState> prgList) throws MyException {
+        System.out.println("DEBUG: oneStepForAllPrg with " + prgList.size() + " states");
+
+        if (executor == null || executor.isShutdown()) {
+            executor = Executors.newFixedThreadPool(2);
+        }
+
+        for (ProgramState state : prgList) {
+            System.out.println("DEBUG: State " + state.getId() + " - Stack empty? " + state.getExeStack().isEmpty());
+        }
+
         prgList.forEach(prg -> {
             try {
                 repo.logPrgStateExec(prg);
@@ -90,6 +100,10 @@ public class Controller implements IController {
         });
 
         this.repo.setPrgList(prgList);
+
+        for (ProgramState state : prgList) {
+            System.out.println("DEBUG: State " + state.getId() + " - Output size: " + state.getOut().getAll().size());
+        }
     }
 
     @Override
@@ -167,6 +181,20 @@ public class Controller implements IController {
             firstState.getHeap().setContent(GarbageCollector.unsafeGarbageCollector(allAddresses, firstState.getHeap().getContent()));
         }
 
+    }
+
+    public void initializeExecutor() {
+        if (executor == null || executor.isShutdown()) {
+            executor = Executors.newFixedThreadPool(2);
+            System.out.println("CONTROLLER DEBUG: Executor initialized");
+        }
+    }
+
+    public void shutdownExecutor() {
+        if (executor != null && !executor.isShutdown()) {
+            executor.shutdownNow();
+            System.out.println("CONTROLLER DEBUG: Executor shutdown");
+        }
     }
 }
 
