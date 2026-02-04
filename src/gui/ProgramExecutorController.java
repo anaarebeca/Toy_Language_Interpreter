@@ -28,13 +28,10 @@ public class ProgramExecutorController {
     @FXML private TableColumn<SymTableEntry, String> symVarNameColumn;
     @FXML private TableColumn<SymTableEntry, String> symValueColumn;
     @FXML private ListView<String> exeStackListView;
-
-    // NEW: Semaphore Table components
     @FXML private TableView<SemaphoreEntry> semaphoreTableView;
     @FXML private TableColumn<SemaphoreEntry, String> semaphoreIndexColumn;
     @FXML private TableColumn<SemaphoreEntry, String> semaphoreValueColumn;
     @FXML private TableColumn<SemaphoreEntry, String> semaphoreListColumn;
-
     @FXML private Button runOneStepButton;
     @FXML private Button runAllStepsButton;
     @FXML private Button backButton;
@@ -55,7 +52,6 @@ public class ProgramExecutorController {
         public String getValue() { return value.get(); }
     }
 
-    // NEW: Semaphore Entry class
     public static class SemaphoreEntry {
         private final SimpleStringProperty index;
         private final SimpleStringProperty value;
@@ -145,7 +141,7 @@ public class ProgramExecutorController {
             // 6. SymTable and ExeStack for selected program state
             updateSelectedProgramStateData();
 
-            // NEW: 7. Semaphore Table
+            // 7. Semaphore Table
             updateSemaphoreTable();
 
         } catch (Exception e) {

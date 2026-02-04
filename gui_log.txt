@@ -1326,11 +1326,10 @@ Heap:
 1 -> 10
 
 SemaphoreTable:
-1 -> (1, [1])
+1 -> (1, [3])
 
 <> Thread ID: 3 <>
 ExeStack:
-acquire(cnt)
 wH(v1, (rH(v1) * 10))
 wH(v1, (rH(v1) * 2))
 print(rH(v1))
@@ -1349,7 +1348,7 @@ Heap:
 1 -> 10
 
 SemaphoreTable:
-1 -> (1, [1])
+1 -> (1, [3])
 
 <> Thread ID: 1 <>
 ExeStack:
@@ -1369,11 +1368,10 @@ Heap:
 1 -> 10
 
 SemaphoreTable:
-1 -> (1, [1])
+1 -> (1, [3])
 
 <> Thread ID: 3 <>
 ExeStack:
-acquire(cnt)
 wH(v1, (rH(v1) * 10))
 wH(v1, (rH(v1) * 2))
 print(rH(v1))
@@ -1392,7 +1390,7 @@ Heap:
 1 -> 10
 
 SemaphoreTable:
-1 -> (1, [1])
+1 -> (1, [3])
 
 <> Thread ID: 1 <>
 ExeStack:
@@ -1412,11 +1410,10 @@ Heap:
 1 -> 10
 
 SemaphoreTable:
-1 -> (1, [1])
+1 -> (1, [3])
 
 <> Thread ID: 3 <>
 ExeStack:
-acquire(cnt)
 wH(v1, (rH(v1) * 10))
 wH(v1, (rH(v1) * 2))
 print(rH(v1))
@@ -1435,7 +1432,7 @@ Heap:
 1 -> 10
 
 SemaphoreTable:
-1 -> (1, [1])
+1 -> (1, [3])
 
 <> Thread ID: 1 <>
 ExeStack:
@@ -1455,11 +1452,10 @@ Heap:
 1 -> 10
 
 SemaphoreTable:
-1 -> (1, [1])
+1 -> (1, [3])
 
 <> Thread ID: 3 <>
 ExeStack:
-acquire(cnt)
 wH(v1, (rH(v1) * 10))
 wH(v1, (rH(v1) * 2))
 print(rH(v1))
@@ -1478,7 +1474,7 @@ Heap:
 1 -> 10
 
 SemaphoreTable:
-1 -> (1, [1])
+1 -> (1, [3])
 
 <> Thread ID: 1 <>
 ExeStack:
@@ -1495,186 +1491,7 @@ Out:
 FileTable:
 
 Heap:
-1 -> 10
-
-SemaphoreTable:
-1 -> (1, [1])
-
-<> Thread ID: 3 <>
-ExeStack:
-acquire(cnt)
-wH(v1, (rH(v1) * 10))
-wH(v1, (rH(v1) * 2))
-print(rH(v1))
-release(cnt)
-
-SymTable:
-cnt --> 1
-v1 --> (1, Integer)
-
-Out:
-10
-9
-
-FileTable:
-
-Heap:
-1 -> 10
-
-SemaphoreTable:
-1 -> (1, [1])
-
-<> Thread ID: 1 <>
-ExeStack:
-release(cnt)
-
-SymTable:
-cnt --> 1
-v1 --> (1, Integer)
-
-Out:
-10
-9
-
-FileTable:
-
-Heap:
-1 -> 10
-
-SemaphoreTable:
-1 -> (1, [1])
-
-<> Thread ID: 3 <>
-ExeStack:
-acquire(cnt)
-wH(v1, (rH(v1) * 10))
-wH(v1, (rH(v1) * 2))
-print(rH(v1))
-release(cnt)
-
-SymTable:
-cnt --> 1
-v1 --> (1, Integer)
-
-Out:
-10
-9
-
-FileTable:
-
-Heap:
-1 -> 10
-
-SemaphoreTable:
-1 -> (1, [1])
-
-<> Thread ID: 1 <>
-ExeStack:
-
-SymTable:
-cnt --> 1
-v1 --> (1, Integer)
-
-Out:
-10
-9
-
-FileTable:
-
-Heap:
-1 -> 10
-
-SemaphoreTable:
-1 -> (1, [3])
-
-<> Thread ID: 3 <>
-ExeStack:
-wH(v1, (rH(v1) * 10))
-wH(v1, (rH(v1) * 2))
-print(rH(v1))
-release(cnt)
-
-SymTable:
-cnt --> 1
-v1 --> (1, Integer)
-
-Out:
-10
-9
-
-FileTable:
-
-Heap:
-1 -> 10
-
-SemaphoreTable:
-1 -> (1, [3])
-
-<> Thread ID: 3 <>
-ExeStack:
-wH(v1, (rH(v1) * 10))
-wH(v1, (rH(v1) * 2))
-print(rH(v1))
-release(cnt)
-
-SymTable:
-cnt --> 1
-v1 --> (1, Integer)
-
-Out:
-10
-9
-
-FileTable:
-
-Heap:
-1 -> 10
-
-SemaphoreTable:
-1 -> (1, [3])
-
-<> Thread ID: 3 <>
-ExeStack:
-wH(v1, (rH(v1) * 10))
-wH(v1, (rH(v1) * 2))
-print(rH(v1))
-release(cnt)
-
-SymTable:
-cnt --> 1
-v1 --> (1, Integer)
-
-Out:
-10
-9
-
-FileTable:
-
-Heap:
-1 -> 10
-
-SemaphoreTable:
-1 -> (1, [3])
-
-<> Thread ID: 3 <>
-ExeStack:
-wH(v1, (rH(v1) * 10))
-wH(v1, (rH(v1) * 2))
-print(rH(v1))
-release(cnt)
-
-SymTable:
-cnt --> 1
-v1 --> (1, Integer)
-
-Out:
-10
-9
-
-FileTable:
-
-Heap:
-1 -> 10
+1 -> 100
 
 SemaphoreTable:
 1 -> (1, [3])
@@ -1701,11 +1518,50 @@ Heap:
 SemaphoreTable:
 1 -> (1, [3])
 
+<> Thread ID: 1 <>
+ExeStack:
+release(cnt)
+
+SymTable:
+cnt --> 1
+v1 --> (1, Integer)
+
+Out:
+10
+9
+
+FileTable:
+
+Heap:
+1 -> 100
+
+SemaphoreTable:
+1 -> (1, [3])
+
 <> Thread ID: 3 <>
 ExeStack:
 wH(v1, (rH(v1) * 2))
 print(rH(v1))
 release(cnt)
+
+SymTable:
+cnt --> 1
+v1 --> (1, Integer)
+
+Out:
+10
+9
+
+FileTable:
+
+Heap:
+1 -> 100
+
+SemaphoreTable:
+1 -> (1, [3])
+
+<> Thread ID: 1 <>
+ExeStack:
 
 SymTable:
 cnt --> 1

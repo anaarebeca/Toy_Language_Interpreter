@@ -16,8 +16,7 @@ public class SwitchStmt implements IStmt{
     private final IStmt stmt2;
     private final IStmt stmt3;
 
-    public SwitchStmt(IExpression exp, IExpression exp1, IStmt stmt1,
-                      IExpression exp2, IStmt stmt2, IStmt stmt3) {
+    public SwitchStmt(IExpression exp, IExpression exp1, IStmt stmt1, IExpression exp2, IStmt stmt2, IStmt stmt3) {
         this.exp = exp;
         this.exp1 = exp1;
         this.stmt1 = stmt1;

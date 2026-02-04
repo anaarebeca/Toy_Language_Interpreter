@@ -120,7 +120,6 @@ public class MySemaphoreTable implements MyISemaphoreTable {
                         new Pair<>(entry.getValue().getFirst(),
                                 new ArrayList<>(entry.getValue().getSecond())));
             }
-            // Update free address
             this.freeAddress = newContent.keySet().stream()
                     .mapToInt(Integer::intValue)
                     .max()

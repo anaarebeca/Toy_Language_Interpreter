@@ -208,22 +208,16 @@ public class ExamplePrograms {
 
     public static IStmt createSwitchExample() {
         return new CompStmt(
-                // Declare int variable 'a'
                 new VarDeclStmt("a", new IntType()),
                 new CompStmt(
-                        // Declare int variable 'b'
                         new VarDeclStmt("b", new IntType()),
                         new CompStmt(
-                                // Declare int variable 'c'
                                 new VarDeclStmt("c", new IntType()),
                                 new CompStmt(
-                                        // Assign a = 1
                                         new AssignStmt("a", new ValueExpression(new IntValue(1))),
                                         new CompStmt(
-                                                // Assign b = 2
                                                 new AssignStmt("b", new ValueExpression(new IntValue(2))),
                                                 new CompStmt(
-                                                        // Assign c = 5
                                                         new AssignStmt("c", new ValueExpression(new IntValue(5))),
                                                         new CompStmt(
                                                                 // Main switch statement:
@@ -232,37 +226,29 @@ public class ExamplePrograms {
                                                                 //   (case (10): print(100);print(200))
                                                                 //   (default: print(300))
                                                                 new SwitchStmt(
-                                                                        // Expression to evaluate: a*10 = 1*10 = 10
                                                                         new ArithmeticExpression('*',
-                                                                                new VariableExpression("a"),  // a = 1
-                                                                                new ValueExpression(new IntValue(10))), // *10 = 10
-
-                                                                        // First case expression: b*c = 2*5 = 10
+                                                                                new VariableExpression("a"),
+                                                                                new ValueExpression(new IntValue(10))),
                                                                         new ArithmeticExpression('*',
-                                                                                new VariableExpression("b"),  // b = 2
-                                                                                new VariableExpression("c")), // *c = *5 = 10
-
-                                                                        // First case statement: print(a); print(b)
+                                                                                new VariableExpression("b"),
+                                                                                new VariableExpression("c")),
                                                                         new CompStmt(
-                                                                                new PrintStmt(new VariableExpression("a")), // prints 1
-                                                                                new PrintStmt(new VariableExpression("b"))  // prints 2
-                                                                        ),
+                                                                                new PrintStmt(new VariableExpression("a")),
+                                                                                new PrintStmt(new VariableExpression("b"))),
 
-                                                                        // Second case expression: 10
                                                                         new ValueExpression(new IntValue(10)),
 
-                                                                        // Second case statement: print(100); print(200)
+                                                                        //case 2
                                                                         new CompStmt(
-                                                                                new PrintStmt(new ValueExpression(new IntValue(100))), // prints 100
-                                                                                new PrintStmt(new ValueExpression(new IntValue(200)))  // prints 200
+                                                                                new PrintStmt(new ValueExpression(new IntValue(100))),
+                                                                                new PrintStmt(new ValueExpression(new IntValue(200)))
                                                                         ),
 
-                                                                        // Default statement: print(300)
-                                                                        new PrintStmt(new ValueExpression(new IntValue(300))) // would print 300
+                                                                        new PrintStmt(new ValueExpression(new IntValue(300)))
                                                                 ),
 
-                                                                // After the switch statement: print(300)
-                                                                new PrintStmt(new ValueExpression(new IntValue(300))) // prints 300
+                                                                //extra last print
+                                                                new PrintStmt(new ValueExpression(new IntValue(300)))
                                                         )
                                                 )
                                         )
